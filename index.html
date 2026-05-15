@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charles Leclerc — Beyond Speed</title>
+  <meta name="description" content="The official world of Charles Leclerc — Formula 1 driver for Scuderia Ferrari HP. Beyond speed. Know the man." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" class="cookie-banner">
+    <div class="cookie-content">
+      <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+      <div class="cookie-buttons">
+        <button id="cookie-reject" class="btn-cookie-outline">Reject All</button>
+        <button id="cookie-accept" class="btn-cookie-fill">Allow All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV OVERLAY (Chapters Menu) -->
+  <div id="nav-overlay" class="nav-overlay">
+    <div class="nav-overlay-inner">
+      <button id="close-nav" class="nav-close-btn" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+      <nav class="chapters-nav">
+        <a href="#section-driver" class="chapter-link" data-nav="driver">
+          <span class="chapter-num">01</span>
+          <span class="chapter-title">THE DRIVER</span>
+        </a>
+        <a href="#section-beginnings" class="chapter-link" data-nav="beginnings">
+          <span class="chapter-num">02</span>
+          <span class="chapter-title">THE BEGINNINGS</span>
+        </a>
+        <a href="#section-motorsport" class="chapter-link" data-nav="motorsport">
+          <span class="chapter-num">03</span>
+          <span class="chapter-title">MOTORSPORT</span>
+        </a>
+        <a href="#section-ferrari" class="chapter-link" data-nav="ferrari">
+          <span class="chapter-num">04</span>
+          <span class="chapter-title">THE WORLD OF FERRARI</span>
+        </a>
+        <a href="#section-life" class="chapter-link" data-nav="life">
+          <span class="chapter-num">05</span>
+          <span class="chapter-title">LIFE AS A DRIVER</span>
+        </a>
+      </nav>
+      <div class="nav-footer-links">
+        <a href="#">News</a>
+        <a href="#">Calendar</a>
+        <a href="#">Partners</a>
+        <a href="#">Contacts</a>
+      </div>
+      <div class="nav-lang">
+        <a href="#" class="lang-active">EN</a>
+        <a href="#">IT</a>
+        <a href="#">FR</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <a href="#" class="logo-wordmark">CL16</a>
+    <div class="top-bar-right">
+      <a href="#" class="nav-link-top">News</a>
+      <a href="#" class="nav-link-top">Calendar</a>
+      <a href="#" class="nav-link-top">Standings</a>
+      <button id="open-nav" class="chapters-btn" aria-label="Open chapters menu">
+        <span class="chapters-icon">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="chapters-label">CHAPTERS</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL SCROLL WRAPPER -->
+  <div id="scroll-wrapper" class="scroll-wrapper">
+    <div id="scroll-track" class="scroll-track">
+
+      <!-- SECTION 1: HERO -->
+      <section id="section-hero" class="panel panel-hero">
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-video-bg">
+          <div class="hero-gradient-overlay"></div>
+          <img src="img_cockpit.png" alt="Charles Leclerc cockpit" class="hero-bg-img" />
+        </div>
+        <div class="hero-content">
+          <div class="hero-vertical-text">BEYOND SPEED</div>
+          <div class="hero-bottom">
+            <div class="hero-tagline">
+              <span class="hero-name">CHARLES</span>
+              <span class="hero-surname">LECLERC</span>
+            </div>
+            <a href="#section-driver" class="hero-cta-btn" id="know-the-man-btn">
+              <span>KNOW THE MAN</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-scroll-indicator">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <span class="scroll-label">SCROLL</span>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE DRIVER - Info Cards -->
+      <section id="section-driver" class="panel panel-cards">
+        <div class="panel-grid-bg"></div>
+        <div class="section-label">
+          <span class="section-num">01</span>
+          <span class="section-name">THE DRIVER</span>
+        </div>
+        <div class="cards-container">
+
+          <div class="info-card">
+            <div class="card-corner-cut"></div>
+            <div class="card-header">GENERAL INFOS</div>
+            <div class="card-body">
+              <div class="card-row">
+                <span class="card-key">Date of Birth</span>
+                <span class="card-val">16th Oct 1997</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Birthplace</span>
+                <span class="card-val">Monte Carlo, Monaco</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Hometown</span>
+                <span class="card-val">Principality of Monaco</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Nationality</span>
+                <span class="card-val">Monégasque</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Height</span>
+                <span class="card-val">180 cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card card-accent">
+            <div class="card-corner-cut"></div>
+            <div class="card-header">RACING STATS</div>
+            <div class="card-body stats-grid">
+              <div class="stat-item">
+                <span class="stat-num">177</span>
+                <span class="stat-label">Grand Prix<br>Raced</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">55</span>
+                <span class="stat-label">Podium<br>Finishes</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">30</span>
+                <span class="stat-label">Pole<br>Positions</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">8</span>
+                <span class="stat-label">Race<br>Victories</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-corner-cut"></div>
+            <div class="card-header">RACING INFOS</div>
+            <div class="card-body">
+              <div class="card-row">
+                <span class="card-key">Current Team</span>
+                <span class="card-val">Scuderia Ferrari HP</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Car Number</span>
+                <span class="card-val">#16</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">First Race</span>
+                <span class="card-val">2018 Australian GP</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">First Win</span>
+                <span class="card-val">2019 Belgian GP</span>
+              </div>
+              <div class="card-row">
+                <span class="card-key">Championship</span>
+                <span class="card-val">2024 World Champion</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: THE BEGINNINGS -->
+      <section id="section-beginnings" class="panel panel-beginnings">
+        <div class="panel-grid-bg"></div>
+        <div class="section-label light">
+          <span class="section-num">02</span>
+          <span class="section-name">THE BEGINNINGS</span>
+        </div>
+        <div class="beginnings-layout">
+          <div class="beginnings-text-block">
+            <h2 class="big-quote">IT'S MORE<br>ABOUT HARD<br>WORK THAN<br>TALENT.</h2>
+            <p class="section-body-text">Born in Monte Carlo, Charles showed an extraordinary gift for speed from his earliest years. At 9, he began karting — and never looked back. Backed by his father Hervé and shaped by the legendary Jules Bianchi, Leclerc's rise was built on relentless dedication, not just natural ability.</p>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-year">2009</span>
+                <span class="tl-event">Began competitive karting</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2016</span>
+                <span class="tl-event">GP3 Series Champion</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2017</span>
+                <span class="tl-event">FIA Formula 2 Champion</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2018</span>
+                <span class="tl-event">F1 debut with Sauber</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2019</span>
+                <span class="tl-event">Joined Scuderia Ferrari</span>
+              </div>
+            </div>
+          </div>
+          <div class="beginnings-img-block">
+            <div class="img-frame img-frame-tall">
+              <img src="img_training.png" alt="Charles Leclerc training" />
+              <div class="img-label">EARLY DEDICATION</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MOTORSPORT -->
+      <section id="section-motorsport" class="panel panel-motorsport">
+        <div class="panel-grid-bg"></div>
+        <div class="section-label">
+          <span class="section-num">03</span>
+          <span class="section-name">MOTORSPORT</span>
+        </div>
+        <div class="motorsport-layout">
+          <div class="motorsport-headline-block">
+            <h2 class="section-mega-title">IT'S THE MIND<br>THAT MAKES THE<br>DIFFERENCE.</h2>
+            <p class="section-body-text dark-text">Formula 1 demands the absolute peak of human performance — not just physical but psychological. Charles has honed his mental fortitude as sharply as his on-track craft, turning pressure into performance and adversity into resolve.</p>
+          </div>
+          <div class="motorsport-img-grid">
+            <div class="ms-img ms-img-main">
+              <img src="img_cockpit.png" alt="In the cockpit" />
+              <div class="ms-img-caption">IN THE ZONE</div>
+            </div>
+            <div class="ms-img ms-img-side">
+              <img src="img_helmet.png" alt="Racing helmet" />
+              <div class="ms-img-caption">THE WEAPON</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: THE WORLD OF FERRARI -->
+      <section id="section-ferrari" class="panel panel-ferrari">
+        <div class="ferrari-bg-fill"></div>
+        <div class="panel-grid-bg grid-dark"></div>
+        <div class="section-label light">
+          <span class="section-num">04</span>
+          <span class="section-name">THE WORLD OF FERRARI</span>
+        </div>
+        <div class="ferrari-layout">
+          <div class="ferrari-text">
+            <div class="ferrari-eyebrow">MONZA — SEPTEMBER 2024</div>
+            <h2 class="ferrari-headline">THE PRANCING HORSE<br>ROARS AGAIN.</h2>
+            <p class="ferrari-body">There is no stage like Ferrari. The history, the passion, the Tifosi — all of it courses through Charles every time he pulls on those red overalls. To drive for Ferrari is to carry an entire legacy on your shoulders. And Charles carries it with pride.</p>
+            <div class="ferrari-stats-row">
+              <div class="f-stat">
+                <span class="f-stat-num">6</span>
+                <span class="f-stat-lab">Years at<br>Ferrari</span>
+              </div>
+              <div class="f-stat">
+                <span class="f-stat-num">SF-24</span>
+                <span class="f-stat-lab">Current<br>Machine</span>
+              </div>
+              <div class="f-stat">
+                <span class="f-stat-num">#16</span>
+                <span class="f-stat-lab">His<br>Number</span>
+              </div>
+            </div>
+          </div>
+          <div class="ferrari-img-collage">
+            <div class="ferrari-img fi-large">
+              <img src="img_helmet.png" alt="Ferrari helmet" />
+            </div>
+            <div class="ferrari-img fi-small">
+              <img src="img_cockpit.png" alt="Ferrari cockpit" />
+              <div class="fi-tag">SF-24</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: LIFE AS A DRIVER -->
+      <section id="section-life" class="panel panel-life">
+        <div class="panel-grid-bg"></div>
+        <div class="section-label">
+          <span class="section-num">05</span>
+          <span class="section-name">LIFE AS A DRIVER</span>
+        </div>
+        <div class="life-layout">
+          <div class="life-img-block">
+            <div class="img-frame">
+              <img src="img_training.png" alt="Life outside racing" />
+            </div>
+          </div>
+          <div class="life-text-block">
+            <h2 class="life-headline">FREE<br>TIME.</h2>
+            <p class="life-body">Away from the roar of the engine, Charles is defined by the people he loves and the passions he nurtures. A natural musician, a devoted son, and a loyal friend — his humanity is as captivating as his speed. It is in these quiet moments that you discover who Charles Leclerc truly is.</p>
+            <div class="life-passion-tags">
+              <span class="passion-tag">🎵 Piano</span>
+              <span class="passion-tag">⚽ Football</span>
+              <span class="passion-tag">🎮 Sim Racing</span>
+              <span class="passion-tag">🌊 Monaco</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FOOTER -->
+      <section id="section-footer" class="panel panel-footer">
+        <footer class="site-footer">
+          <div class="footer-wordmark-row">
+            <div class="footer-big-name">CHARLES<br>LECLERC</div>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>THE DRIVER</h4>
+              <a href="#">The Driver</a>
+              <a href="#">The Man</a>
+              <a href="#">Calendar</a>
+              <a href="#">Standings</a>
+            </div>
+            <div class="footer-col">
+              <h4>CONNECT</h4>
+              <a href="#">Partners</a>
+              <a href="#">News</a>
+              <a href="#">Contacts</a>
+            </div>
+            <div class="footer-col">
+              <h4>LEGAL</h4>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Cookie Policy</a>
+              <a href="#">Legal Notice</a>
+            </div>
+          </div>
+          <div class="footer-social-row">
+            <div class="social-icons">
+              <!-- Instagram -->
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+              </a>
+              <!-- TikTok -->
+              <a href="#" class="social-icon" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+              </a>
+              <!-- YouTube -->
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 00.5 6.19C0 8.03 0 12 0 12s0 3.97.5 5.81a3.02 3.02 0 002.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 002.12-2.14C24 15.97 24 12 24 12s0-3.97-.5-5.81zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>
+              </a>
+              <!-- X/Twitter -->
+              <a href="#" class="social-icon" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <!-- Facebook -->
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <!-- Twitch -->
+              <a href="#" class="social-icon" aria-label="Twitch">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+              </a>
+            </div>
+            <div class="footer-lang-switch">
+              <a href="#" class="flang active">EN</a>
+              <a href="#" class="flang">IT</a>
+              <a href="#" class="flang">FR</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2025 Charles Leclerc. All rights reserved.</span>
+            <span class="footer-credit">Site cloned for educational purposes</span>
+          </div>
+        </footer>
+      </section>
+
+    </div><!-- /scroll-track -->
+  </div><!-- /scroll-wrapper -->
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-container">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="cursor-follower" class="cursor-follower"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
