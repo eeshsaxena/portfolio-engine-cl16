@@ -3,452 +3,433 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charles Leclerc — Beyond Speed</title>
-  <meta name="description" content="The official world of Charles Leclerc — Formula 1 driver for Scuderia Ferrari HP. Beyond speed. Know the man." />
+  <title>Alex Morgan — Creative Developer</title>
+  <meta name="description" content="Full Stack Developer & UI Designer. Crafting beautiful, high-performance digital experiences that live at the intersection of code and design." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- COOKIE BANNER -->
-  <div id="cookie-banner" class="cookie-banner">
-    <div class="cookie-content">
-      <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
-      <div class="cookie-buttons">
-        <button id="cookie-reject" class="btn-cookie-outline">Reject All</button>
-        <button id="cookie-accept" class="btn-cookie-fill">Allow All</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- NAV OVERLAY (Chapters Menu) -->
+  <!-- ── NAV OVERLAY ──────────────────────────────────────────── -->
   <div id="nav-overlay" class="nav-overlay">
-    <div class="nav-overlay-inner">
-      <button id="close-nav" class="nav-close-btn" aria-label="Close menu">
+    <div class="nav-wrap">
+      <button id="nav-close" class="nav-close" aria-label="Close menu">
         <span></span><span></span>
       </button>
-      <nav class="chapters-nav">
-        <a href="#section-driver" class="chapter-link" data-nav="driver">
-          <span class="chapter-num">01</span>
-          <span class="chapter-title">THE DRIVER</span>
-        </a>
-        <a href="#section-beginnings" class="chapter-link" data-nav="beginnings">
-          <span class="chapter-num">02</span>
-          <span class="chapter-title">THE BEGINNINGS</span>
-        </a>
-        <a href="#section-motorsport" class="chapter-link" data-nav="motorsport">
-          <span class="chapter-num">03</span>
-          <span class="chapter-title">MOTORSPORT</span>
-        </a>
-        <a href="#section-ferrari" class="chapter-link" data-nav="ferrari">
-          <span class="chapter-num">04</span>
-          <span class="chapter-title">THE WORLD OF FERRARI</span>
-        </a>
-        <a href="#section-life" class="chapter-link" data-nav="life">
-          <span class="chapter-num">05</span>
-          <span class="chapter-title">LIFE AS A DRIVER</span>
-        </a>
+      <nav>
+        <a class="nav-ch" data-idx="0"><em>00</em><span>Home</span></a>
+        <a class="nav-ch" data-idx="1"><em>01</em><span>About</span></a>
+        <a class="nav-ch" data-idx="2"><em>02</em><span>Skills</span></a>
+        <a class="nav-ch" data-idx="3"><em>03</em><span>Projects</span></a>
+        <a class="nav-ch" data-idx="4"><em>04</em><span>Experience</span></a>
+        <a class="nav-ch" data-idx="5"><em>05</em><span>Contact</span></a>
       </nav>
-      <div class="nav-footer-links">
-        <a href="#">News</a>
-        <a href="#">Calendar</a>
-        <a href="#">Partners</a>
-        <a href="#">Contacts</a>
+      <div class="nav-footer">
+        <a href="mailto:eeshsaxena@gmail.com">Email</a>
+        <a href="#" target="_blank">GitHub</a>
+        <a href="#" target="_blank">LinkedIn</a>
+        <a href="#" target="_blank">Dribbble</a>
       </div>
       <div class="nav-lang">
-        <a href="#" class="lang-active">EN</a>
-        <a href="#">IT</a>
-        <a href="#">FR</a>
+        <a class="active">EN</a><a>JP</a><a>FR</a>
       </div>
     </div>
   </div>
 
-  <!-- TOP BAR -->
+  <!-- ── FIXED TOP BAR ────────────────────────────────────────── -->
   <header class="top-bar">
-    <a href="#" class="logo-wordmark">CL16</a>
-    <div class="top-bar-right">
-      <a href="#" class="nav-link-top">News</a>
-      <a href="#" class="nav-link-top">Calendar</a>
-      <a href="#" class="nav-link-top">Standings</a>
-      <button id="open-nav" class="chapters-btn" aria-label="Open chapters menu">
-        <span class="chapters-icon">
-          <span></span><span></span><span></span>
-        </span>
-        <span class="chapters-label">CHAPTERS</span>
+    <a id="logo-link" class="logo" href="#">
+      <svg width="56" height="36" viewBox="0 0 56 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="28" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="30" fill="white">ES</text>
+      </svg>
+    </a>
+    <div class="top-right">
+      <button id="chapters-btn" class="ch-toggle">
+        SECTIONS <svg width="10" height="7" viewBox="0 0 10 7"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button id="menu-btn" class="menu-btn" aria-label="Menu">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- HORIZONTAL SCROLL WRAPPER -->
-  <div id="scroll-wrapper" class="scroll-wrapper">
-    <div id="scroll-track" class="scroll-track">
-
-      <!-- SECTION 1: HERO -->
-      <section id="section-hero" class="panel panel-hero">
-        <div class="hero-grid-overlay"></div>
-        <div class="hero-video-bg">
-          <div class="hero-gradient-overlay"></div>
-          <img src="img_cockpit.png" alt="Charles Leclerc cockpit" class="hero-bg-img" />
-        </div>
-        <div class="hero-content">
-          <div class="hero-vertical-text">BEYOND SPEED</div>
-          <div class="hero-bottom">
-            <div class="hero-tagline">
-              <span class="hero-name">CHARLES</span>
-              <span class="hero-surname">LECLERC</span>
-            </div>
-            <a href="#section-driver" class="hero-cta-btn" id="know-the-man-btn">
-              <span>KNOW THE MAN</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div class="hero-scroll-indicator">
-          <div class="mouse-icon">
-            <div class="mouse-wheel"></div>
-          </div>
-          <span class="scroll-label">SCROLL</span>
-        </div>
-      </section>
-
-      <!-- SECTION 2: THE DRIVER - Info Cards -->
-      <section id="section-driver" class="panel panel-cards">
-        <div class="panel-grid-bg"></div>
-        <div class="section-label">
-          <span class="section-num">01</span>
-          <span class="section-name">THE DRIVER</span>
-        </div>
-        <div class="cards-container">
-
-          <div class="info-card">
-            <div class="card-corner-cut"></div>
-            <div class="card-header">GENERAL INFOS</div>
-            <div class="card-body">
-              <div class="card-row">
-                <span class="card-key">Date of Birth</span>
-                <span class="card-val">16th Oct 1997</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Birthplace</span>
-                <span class="card-val">Monte Carlo, Monaco</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Hometown</span>
-                <span class="card-val">Principality of Monaco</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Nationality</span>
-                <span class="card-val">Monégasque</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Height</span>
-                <span class="card-val">180 cm</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="info-card card-accent">
-            <div class="card-corner-cut"></div>
-            <div class="card-header">RACING STATS</div>
-            <div class="card-body stats-grid">
-              <div class="stat-item">
-                <span class="stat-num">177</span>
-                <span class="stat-label">Grand Prix<br>Raced</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">55</span>
-                <span class="stat-label">Podium<br>Finishes</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">30</span>
-                <span class="stat-label">Pole<br>Positions</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-num">8</span>
-                <span class="stat-label">Race<br>Victories</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="info-card">
-            <div class="card-corner-cut"></div>
-            <div class="card-header">RACING INFOS</div>
-            <div class="card-body">
-              <div class="card-row">
-                <span class="card-key">Current Team</span>
-                <span class="card-val">Scuderia Ferrari HP</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Car Number</span>
-                <span class="card-val">#16</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">First Race</span>
-                <span class="card-val">2018 Australian GP</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">First Win</span>
-                <span class="card-val">2019 Belgian GP</span>
-              </div>
-              <div class="card-row">
-                <span class="card-key">Championship</span>
-                <span class="card-val">2024 World Champion</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SECTION 3: THE BEGINNINGS -->
-      <section id="section-beginnings" class="panel panel-beginnings">
-        <div class="panel-grid-bg"></div>
-        <div class="section-label light">
-          <span class="section-num">02</span>
-          <span class="section-name">THE BEGINNINGS</span>
-        </div>
-        <div class="beginnings-layout">
-          <div class="beginnings-text-block">
-            <h2 class="big-quote">IT'S MORE<br>ABOUT HARD<br>WORK THAN<br>TALENT.</h2>
-            <p class="section-body-text">Born in Monte Carlo, Charles showed an extraordinary gift for speed from his earliest years. At 9, he began karting — and never looked back. Backed by his father Hervé and shaped by the legendary Jules Bianchi, Leclerc's rise was built on relentless dedication, not just natural ability.</p>
-            <div class="timeline">
-              <div class="tl-item">
-                <span class="tl-year">2009</span>
-                <span class="tl-event">Began competitive karting</span>
-              </div>
-              <div class="tl-item">
-                <span class="tl-year">2016</span>
-                <span class="tl-event">GP3 Series Champion</span>
-              </div>
-              <div class="tl-item">
-                <span class="tl-year">2017</span>
-                <span class="tl-event">FIA Formula 2 Champion</span>
-              </div>
-              <div class="tl-item">
-                <span class="tl-year">2018</span>
-                <span class="tl-event">F1 debut with Sauber</span>
-              </div>
-              <div class="tl-item">
-                <span class="tl-year">2019</span>
-                <span class="tl-event">Joined Scuderia Ferrari</span>
-              </div>
-            </div>
-          </div>
-          <div class="beginnings-img-block">
-            <div class="img-frame img-frame-tall">
-              <img src="img_training.png" alt="Charles Leclerc training" />
-              <div class="img-label">EARLY DEDICATION</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3.5: CINEMATIC GALLERY (parallax) -->
-      <section id="section-gallery" class="panel panel-gallery">
-        <canvas id="streak-canvas" class="streak-canvas"></canvas>
-        <div class="gallery-photos">
-          <div class="gphoto gphoto-1" data-depth="0.4">
-            <img src="img_helmet.png" alt="Race moment" />
-          </div>
-          <div class="gphoto gphoto-2" data-depth="1">
-            <img src="img_cockpit.png" alt="Race moment" />
-          </div>
-          <div class="gphoto gphoto-3" data-depth="0.6">
-            <img src="img_training.png" alt="Race moment" />
-          </div>
-        </div>
-        <!-- F1 car silhouette SVG -->
-        <div class="gallery-car" id="gallery-car">
-          <svg viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g fill="rgba(255,255,255,0.18)">
-              <rect x="30" y="28" width="160" height="10" rx="5"/>
-              <ellipse cx="60" cy="40" rx="12" ry="10"/>
-              <ellipse cx="160" cy="40" rx="12" ry="10"/>
-              <rect x="70" y="14" width="80" height="18" rx="6"/>
-              <rect x="10" y="30" width="30" height="5" rx="2"/>
-              <rect x="180" y="30" width="30" height="5" rx="2"/>
-              <rect x="90" y="8" width="40" height="8" rx="3"/>
-            </g>
-          </svg>
-        </div>
-        <div class="gallery-caption" id="gallery-caption">Monza — September 2019</div>
-        <div class="gallery-fade-left"></div>
-        <div class="gallery-fade-right"></div>
-      </section>
-
-      <!-- SECTION 4: MOTORSPORT -->
-      <section id="section-motorsport" class="panel panel-motorsport">
-        <div class="panel-grid-bg"></div>
-        <div class="section-label">
-          <span class="section-num">03</span>
-          <span class="section-name">MOTORSPORT</span>
-        </div>
-        <div class="motorsport-layout">
-          <div class="motorsport-headline-block">
-            <h2 class="section-mega-title">IT'S THE MIND<br>THAT MAKES THE<br>DIFFERENCE.</h2>
-            <p class="section-body-text dark-text">Formula 1 demands the absolute peak of human performance — not just physical but psychological. Charles has honed his mental fortitude as sharply as his on-track craft, turning pressure into performance and adversity into resolve.</p>
-          </div>
-          <div class="motorsport-img-grid">
-            <div class="ms-img ms-img-main">
-              <img src="img_cockpit.png" alt="In the cockpit" />
-              <div class="ms-img-caption">IN THE ZONE</div>
-            </div>
-            <div class="ms-img ms-img-side">
-              <img src="img_helmet.png" alt="Racing helmet" />
-              <div class="ms-img-caption">THE WEAPON</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: THE WORLD OF FERRARI -->
-      <section id="section-ferrari" class="panel panel-ferrari">
-        <div class="ferrari-bg-fill"></div>
-        <div class="panel-grid-bg grid-dark"></div>
-        <div class="section-label light">
-          <span class="section-num">04</span>
-          <span class="section-name">THE WORLD OF FERRARI</span>
-        </div>
-        <div class="ferrari-layout">
-          <div class="ferrari-text">
-            <div class="ferrari-eyebrow">MONZA — SEPTEMBER 2024</div>
-            <h2 class="ferrari-headline">THE PRANCING HORSE<br>ROARS AGAIN.</h2>
-            <p class="ferrari-body">There is no stage like Ferrari. The history, the passion, the Tifosi — all of it courses through Charles every time he pulls on those red overalls. To drive for Ferrari is to carry an entire legacy on your shoulders. And Charles carries it with pride.</p>
-            <div class="ferrari-stats-row">
-              <div class="f-stat">
-                <span class="f-stat-num">6</span>
-                <span class="f-stat-lab">Years at<br>Ferrari</span>
-              </div>
-              <div class="f-stat">
-                <span class="f-stat-num">SF-24</span>
-                <span class="f-stat-lab">Current<br>Machine</span>
-              </div>
-              <div class="f-stat">
-                <span class="f-stat-num">#16</span>
-                <span class="f-stat-lab">His<br>Number</span>
-              </div>
-            </div>
-          </div>
-          <div class="ferrari-img-collage">
-            <div class="ferrari-img fi-large">
-              <img src="img_helmet.png" alt="Ferrari helmet" />
-            </div>
-            <div class="ferrari-img fi-small">
-              <img src="img_cockpit.png" alt="Ferrari cockpit" />
-              <div class="fi-tag">SF-24</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6: LIFE AS A DRIVER -->
-      <section id="section-life" class="panel panel-life">
-        <div class="panel-grid-bg"></div>
-        <div class="section-label">
-          <span class="section-num">05</span>
-          <span class="section-name">LIFE AS A DRIVER</span>
-        </div>
-        <div class="life-layout">
-          <div class="life-img-block">
-            <div class="img-frame">
-              <img src="img_training.png" alt="Life outside racing" />
-            </div>
-          </div>
-          <div class="life-text-block">
-            <h2 class="life-headline">FREE<br>TIME.</h2>
-            <p class="life-body">Away from the roar of the engine, Charles is defined by the people he loves and the passions he nurtures. A natural musician, a devoted son, and a loyal friend — his humanity is as captivating as his speed. It is in these quiet moments that you discover who Charles Leclerc truly is.</p>
-            <div class="life-passion-tags">
-              <span class="passion-tag">🎵 Piano</span>
-              <span class="passion-tag">⚽ Football</span>
-              <span class="passion-tag">🎮 Sim Racing</span>
-              <span class="passion-tag">🌊 Monaco</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 7: FOOTER -->
-      <section id="section-footer" class="panel panel-footer">
-        <footer class="site-footer">
-          <div class="footer-wordmark-row">
-            <div class="footer-big-name">CHARLES<br>LECLERC</div>
-          </div>
-          <div class="footer-links-grid">
-            <div class="footer-col">
-              <h4>THE DRIVER</h4>
-              <a href="#">The Driver</a>
-              <a href="#">The Man</a>
-              <a href="#">Calendar</a>
-              <a href="#">Standings</a>
-            </div>
-            <div class="footer-col">
-              <h4>CONNECT</h4>
-              <a href="#">Partners</a>
-              <a href="#">News</a>
-              <a href="#">Contacts</a>
-            </div>
-            <div class="footer-col">
-              <h4>LEGAL</h4>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Cookie Policy</a>
-              <a href="#">Legal Notice</a>
-            </div>
-          </div>
-          <div class="footer-social-row">
-            <div class="social-icons">
-              <!-- Instagram -->
-              <a href="#" class="social-icon" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
-              </a>
-              <!-- TikTok -->
-              <a href="#" class="social-icon" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
-              </a>
-              <!-- YouTube -->
-              <a href="#" class="social-icon" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 00.5 6.19C0 8.03 0 12 0 12s0 3.97.5 5.81a3.02 3.02 0 002.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 002.12-2.14C24 15.97 24 12 24 12s0-3.97-.5-5.81zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>
-              </a>
-              <!-- X/Twitter -->
-              <a href="#" class="social-icon" aria-label="X (Twitter)">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </a>
-              <!-- Facebook -->
-              <a href="#" class="social-icon" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              </a>
-              <!-- Twitch -->
-              <a href="#" class="social-icon" aria-label="Twitch">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
-              </a>
-            </div>
-            <div class="footer-lang-switch">
-              <a href="#" class="flang active">EN</a>
-              <a href="#" class="flang">IT</a>
-              <a href="#" class="flang">FR</a>
-            </div>
-          </div>
-          <div class="footer-bottom">
-            <span>© 2025 Charles Leclerc. All rights reserved.</span>
-            <span class="footer-credit">Site cloned for educational purposes</span>
-          </div>
-        </footer>
-      </section>
-
-    </div><!-- /scroll-track -->
-  </div><!-- /scroll-wrapper -->
-
-  <!-- PROGRESS BAR -->
-  <div class="progress-bar-container">
-    <div id="progress-bar" class="progress-bar"></div>
+  <!-- ── SCROLL HINT ───────────────────────────────────────────── -->
+  <div id="scroll-hint" class="scroll-hint">
+    <div class="sh-track"><div class="sh-dot"></div></div>
+    <span>SCROLL TO EXPLORE</span>
   </div>
 
+  <!-- ── HIRE ME BUTTON (fixed bottom right) ──────────────────── -->
+  <a id="know-btn" class="know-btn" href="mailto:eeshsaxena@gmail.com">
+    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    HIRE ME
+  </a>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CURVED ARC SCROLL WORLD — 7 panels along the sine-arch path
+       ════════════════════════════════════════════════════════════ -->
+  <div id="world" class="world">
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 0 — HERO
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p0" style="left:0;top:0;width:100vw;height:100vh">
+      <div class="p-bg">
+        <img src="img_hero.png" alt="" class="bg-img bg-img-hero" />
+        <div class="bg-dark-overlay"></div>
+        <!-- Animated grid overlay -->
+        <div class="hero-grid-overlay"></div>
+      </div>
+      <div class="hero-text">
+        <div class="ht-row">CREATIVE</div>
+        <div class="ht-row ht-row2">DEVELOPER</div>
+      </div>
+      <!-- Hero sub-label -->
+      <div class="hero-tagline">Full Stack Engineer &amp; UI Designer</div>
+      <!-- Red corner accent -->
+      <div class="hero-red-corner"></div>
+      <!-- Availability badge -->
+      <div class="avail-badge">
+        <span class="avail-dot"></span>
+        Available for new projects
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 1 — ABOUT
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p1" style="left:100vw;top:100vh;width:100vw;height:100vh">
+      <div class="p-bg">
+        <div class="line-grid"></div>
+      </div>
+      <div class="sec-tag"><span class="stag-dot"></span><span>ABOUT ME</span></div>
+
+      <div class="driver-row">
+        <!-- Stats card 1 -->
+        <div class="dc">
+          <div class="dc-label">Experience</div>
+          <div class="dc-stat">5+</div>
+          <div class="dc-label">Years</div>
+          <div class="dc-line"></div>
+          <div class="dc-pair"><b>Based In</b><span>San Francisco,<br>California</span></div>
+          <div class="dc-pair"><b>Availability</b><span>Open to Offers</span></div>
+          <div class="dc-pair"><b>Languages</b><span>EN · JP · FR</span></div>
+        </div>
+
+        <!-- Stats card 2 -->
+        <div class="dc">
+          <div class="dc-label">Projects Shipped</div>
+          <div class="dc-stat">42</div>
+          <div class="dc-line"></div>
+          <div class="dc-label" style="margin-top:1rem">Open Source Repos</div>
+          <div class="dc-stat">18</div>
+          <div class="dc-line"></div>
+          <div class="dc-label" style="margin-top:1rem">Happy Clients</div>
+          <div class="dc-stat">30</div>
+        </div>
+
+        <!-- Bio + photo card -->
+        <div class="dc dc-photo-card">
+          <img src="img_proj1.png" alt="Alex Morgan" style="height:140px" />
+          <div class="dc-photo-info">
+            Full Stack Developer
+            <div class="dc-photo-nav"><button>←</button><button>→</button></div>
+          </div>
+          <div class="dc-line"></div>
+          <div class="dc-label">Stack Focus</div>
+          <div class="dc-16" style="font-size:1.6rem;line-height:1.1">React<br>Node</div>
+        </div>
+
+        <!-- Long bio card -->
+        <div class="dc" style="flex:1.6">
+          <div class="dc-label">Who I Am</div>
+          <div class="dc-big" style="font-size:1.1rem;margin-bottom:.8rem">
+            I build fast, beautiful, and accessible digital products that push what's possible on the web.
+          </div>
+          <p style="font-family:var(--fb);font-size:.82rem;line-height:1.7;color:rgba(0,0,0,.55)">
+            With a background spanning front-end engineering, back-end architecture, and interface design, I bridge the gap between pixel-perfect visuals and high-performance code. I've shipped products used by millions — from startup MVPs to enterprise platforms.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 2 — SKILLS
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p2" style="left:200vw;top:200vh;width:100vw;height:100vh">
+      <div class="p-bg">
+        <div class="line-grid"></div>
+      </div>
+      <div class="sec-tag"><span class="stag-dot"></span><span>SKILLS</span></div>
+
+      <div class="life-title">SKILLS &amp;<br>TOOLS</div>
+
+      <div class="life-cards">
+        <!-- Frontend -->
+        <div class="lc">
+          <div class="sk-icon-bar sk-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="lc-title">Frontend</div>
+          <div class="lc-body">
+            <span class="sk-tag">React</span>
+            <span class="sk-tag">Next.js</span>
+            <span class="sk-tag">TypeScript</span>
+            <span class="sk-tag">Three.js</span>
+            <span class="sk-tag">CSS / GSAP</span>
+            <span class="sk-tag">Framer Motion</span>
+          </div>
+          <span class="lc-arr">→</span>
+        </div>
+
+        <!-- Backend -->
+        <div class="lc">
+          <div class="sk-icon-bar sk-green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="lc-title">Backend</div>
+          <div class="lc-body">
+            <span class="sk-tag">Node.js</span>
+            <span class="sk-tag">Python</span>
+            <span class="sk-tag">PostgreSQL</span>
+            <span class="sk-tag">MongoDB</span>
+            <span class="sk-tag">GraphQL</span>
+            <span class="sk-tag">Redis</span>
+          </div>
+          <span class="lc-arr">→</span>
+        </div>
+
+        <!-- Design — red accent -->
+        <div class="lc lc-red">
+          <div class="sk-icon-bar sk-dark">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div class="lc-title">Design</div>
+          <div class="lc-body">
+            <span class="sk-tag sk-tag-light">Figma</span>
+            <span class="sk-tag sk-tag-light">Adobe XD</span>
+            <span class="sk-tag sk-tag-light">Illustrator</span>
+            <span class="sk-tag sk-tag-light">Prototyping</span>
+            <span class="sk-tag sk-tag-light">Design Systems</span>
+          </div>
+          <span class="lc-arr">→</span>
+        </div>
+
+        <!-- DevOps -->
+        <div class="lc">
+          <div class="sk-icon-bar sk-purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="lc-title">DevOps &amp; Cloud</div>
+          <div class="lc-body">
+            <span class="sk-tag">Docker</span>
+            <span class="sk-tag">AWS</span>
+            <span class="sk-tag">Vercel</span>
+            <span class="sk-tag">CI/CD</span>
+            <span class="sk-tag">Kubernetes</span>
+            <span class="sk-tag">GitHub Actions</span>
+          </div>
+          <span class="lc-arr">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 3 — CINEMATIC QUOTE
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p3" style="left:300vw;top:300vh;width:100vw;height:100vh">
+      <div class="p-bg">
+        <div class="line-grid"></div>
+      </div>
+      <div class="red-bars">
+        <div class="rb rb1"></div>
+        <div class="rb rb2"></div>
+        <div class="rb rb3"></div>
+      </div>
+      <div class="red-corner-block"></div>
+      <div class="cin-quote cin-quote-dark">CODE IS<br>CRAFT,<br>NOT JUST<br>FUNCTION.</div>
+      <div class="cin-sub" style="color:rgba(0,0,0,.35)">CRAFTED WITH PRECISION · DELIVERED WITH PASSION</div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 4 — PROJECTS
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p4" style="left:400vw;top:400vh;width:100vw;height:100vh">
+      <div class="p-bg">
+        <div class="line-grid"></div>
+      </div>
+      <div class="sec-tag"><span class="stag-dot"></span><span>PROJECTS</span></div>
+
+      <div class="proj-wrap">
+        <!-- Side text -->
+        <div class="proj-side">
+          <div class="proj-heading">SELECTED<br>WORK</div>
+          <p class="moto-intro">A curated selection of projects spanning product design, full-stack engineering, and data-driven applications.</p>
+          <p class="moto-body">Each project starts with a problem worth solving — and ends with a product worth using.</p>
+          <a href="#" class="proj-cta">View All Projects →</a>
+        </div>
+
+        <!-- Project cards -->
+        <div class="proj-cards">
+          <div class="proj-card">
+            <div class="proj-img-wrap">
+              <img src="img_proj1.png" alt="ShopFlow E-Commerce" />
+              <div class="proj-overlay">
+                <span class="proj-tag">React · Node · Stripe</span>
+              </div>
+            </div>
+            <div class="proj-meta">
+              <div class="proj-name">ShopFlow</div>
+              <div class="proj-desc">E-commerce platform with real-time inventory and AI-powered recommendations</div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-img-wrap">
+              <img src="img_proj2.png" alt="PulseApp Mobile" />
+              <div class="proj-overlay">
+                <span class="proj-tag">React Native · Firebase</span>
+              </div>
+            </div>
+            <div class="proj-meta">
+              <div class="proj-name">PulseApp</div>
+              <div class="proj-desc">Cross-platform fintech mobile app with biometric auth and live market data</div>
+            </div>
+          </div>
+
+          <div class="proj-card proj-card-red">
+            <div class="proj-img-wrap">
+              <img src="img_proj3.png" alt="NovaDash Analytics" />
+              <div class="proj-overlay">
+                <span class="proj-tag">Python · D3.js · AWS</span>
+              </div>
+            </div>
+            <div class="proj-meta">
+              <div class="proj-name">NovaDash</div>
+              <div class="proj-desc">Real-time analytics dashboard processing 10M+ events per day for enterprise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 5 — EXPERIENCE TIMELINE + QUOTE
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p5" style="left:500vw;top:500vh;width:100vw;height:100vh">
+      <div class="p-bg">
+        <div class="line-grid"></div>
+      </div>
+      <div class="red-bars">
+        <div class="rb rb1"></div>
+        <div class="rb rb2"></div>
+        <div class="rb rb3"></div>
+      </div>
+      <div class="red-corner-block"></div>
+
+      <!-- Experience timeline -->
+      <div class="exp-wrap">
+        <div class="exp-col">
+          <div class="exp-title">EXPERIENCE</div>
+          <div class="timeline timeline-dark">
+            <div class="tl"><span class="ty">2023</span><span class="te te-light">Senior Engineer · Stripe</span></div>
+            <div class="tl"><span class="ty">2021</span><span class="te te-light">Lead Developer · Linear</span></div>
+            <div class="tl"><span class="ty">2019</span><span class="te te-light">Frontend Engineer · Vercel</span></div>
+            <div class="tl"><span class="ty">2018</span><span class="te te-light">UI Designer · Figma (Contract)</span></div>
+            <div class="tl"><span class="ty">2016</span><span class="te te-light">CS &amp; Design · UC Berkeley</span></div>
+          </div>
+        </div>
+        <div class="exp-col">
+          <div class="exp-title">RECOGNITION</div>
+          <div class="timeline timeline-dark">
+            <div class="tl"><span class="ty">2024</span><span class="te te-light">Awwwards Site of the Day</span></div>
+            <div class="tl"><span class="ty">2023</span><span class="te te-light">CSS Design Awards · Special Kudos</span></div>
+            <div class="tl"><span class="ty">2022</span><span class="te te-light">Product Hunt · #1 Product of Day</span></div>
+            <div class="tl"><span class="ty">2021</span><span class="te te-light">Forbes 30 Under 30 · Technology</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cin-quote cin-quote-dark" style="font-size:clamp(3.5rem,7.5vw,9rem)">DESIGN IS<br>HOW IT<br>WORKS.</div>
+      <div class="cin-sub" style="color:rgba(0,0,0,.35)">SCUDERIA TECHNIQUE · SAN FRANCISCO</div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         PANEL 6 — CONTACT / FOOTER
+         ───────────────────────────────────────────────────────── -->
+    <div class="panel" id="p6" style="left:600vw;top:600vh;width:100vw;height:100vh">
+      <div class="p-bg" style="background:#070710"></div>
+      <!-- Subtle animated gradient -->
+      <div class="contact-glow"></div>
+
+      <div class="footer-wrap">
+        <div class="footer-name">EESH<br>SAXENA</div>
+
+        <!-- Contact CTA -->
+        <div class="contact-cta">
+          <div class="contact-cta-label">Got a project in mind?</div>
+          <a href="mailto:eeshsaxena@gmail.com" class="contact-cta-link">eeshsaxena@gmail.com</a>
+          <div class="contact-cta-sub">I'll get back to you within 24 hours.</div>
+        </div>
+
+        <div class="footer-links">
+          <div class="fl-col">
+            <h4>NAVIGATE</h4>
+            <a href="#" data-jump="0">Home</a>
+            <a href="#" data-jump="1">About</a>
+            <a href="#" data-jump="2">Skills</a>
+            <a href="#" data-jump="3">Projects</a>
+          </div>
+          <div class="fl-col">
+            <h4>CONNECT</h4>
+            <a href="#" target="_blank">GitHub</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">Dribbble</a>
+            <a href="#" target="_blank">Twitter / X</a>
+          </div>
+          <div class="fl-col">
+            <h4>SERVICES</h4>
+            <a href="#">Web Development</a>
+            <a href="#">UI / UX Design</a>
+            <a href="#">Consulting</a>
+            <a href="#">Code Review</a>
+          </div>
+        </div>
+
+        <div class="footer-social">
+          <div class="fs-icons">
+            <a href="#" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Dribbble">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+          <div class="fs-lang"><a class="fla" href="#">EN</a><a href="#">JP</a><a href="#">FR</a></div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2025 Eesh Saxena. Designed &amp; built with passion.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /world -->
+
+  <!-- PROGRESS BAR -->
+  <div class="prog-wrap"><div id="prog" class="prog"></div></div>
+
   <!-- CURSOR -->
-  <div id="custom-cursor" class="custom-cursor"></div>
-  <div id="cursor-follower" class="cursor-follower"></div>
+  <div id="cur" class="cur"></div>
+  <div id="cur-f" class="cur-f"></div>
 
   <script src="script.js"></script>
 </body>
