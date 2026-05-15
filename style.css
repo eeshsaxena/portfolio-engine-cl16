@@ -17,9 +17,33 @@ html,body{
 .cur{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
 .cur-f{position:fixed;width:32px;height:32px;border:1px solid rgba(255,255,255,.3);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
 
-/* ── PROGRESS ────────────────────────────────── */
-.prog-wrap{position:fixed;bottom:0;left:0;width:100%;height:2px;background:rgba(255,255,255,.08);z-index:9000}
+/* ── PROGRESS (horizontal bottom) ───────────────────────────── */
+.prog-wrap{position:fixed;bottom:0;left:0;width:100%;height:2px;background:rgba(0,0,0,.06);z-index:9000}
 .prog{height:100%;background:var(--red);width:0;transition:width .08s linear}
+
+/* ── VERTICAL SCROLL INDICATOR (right edge) ─────────────────── */
+.v-scroll{
+  position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);
+  z-index:6500;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  pointer-events:none;
+}
+.v-scroll-track{
+  width:2px;height:110px;
+  background:rgba(0,0,0,.1);
+  border-radius:1px;position:relative;
+}
+.v-scroll-thumb{
+  position:absolute;left:0;width:100%;
+  background:var(--red);border-radius:1px;
+  height:16%;top:0;
+  transition:top .06s linear;
+}
+.v-scroll-label{
+  font-family:var(--fc);font-size:.52rem;font-weight:700;
+  letter-spacing:.18em;color:rgba(0,0,0,.3);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  text-transform:uppercase;
+}
 
 /* ── TOP BAR ─────────────────────────────────── */
 .top-bar{position:fixed;top:0;left:0;right:0;z-index:7000;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2rem;pointer-events:none}
@@ -301,6 +325,8 @@ html,body{
 /* ══════════ SCATTERED PROJECTS (depth parallax) ══════════ */
 .proj-scatter{
   position:absolute;inset:0;z-index:2;pointer-events:none;
+  perspective:1000px;perspective-origin:50% 50%;
+  transform-style:preserve-3d;
 }
 .proj-scatter-item{
   position:absolute;
