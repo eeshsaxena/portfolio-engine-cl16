@@ -38,16 +38,18 @@ const panels = Array.from(document.querySelectorAll('.panel'));
 const N      = panels.length;
 
 // ── CIRCULAR ORBIT PATH ──────────────────────────────────────
-// Panels are arranged in a perfect circle.
-// Radius R ensures arc-distance between panels ≈ 1 VW:
-//   arc = R·(2π/N) ≈ vw  →  R = vw·N/(2π)
-// u ∈ [0,1] sweeps a full 2π revolution from the top going clockwise.
-// Panel i is exactly at bezierPoint(i/(N-1)), camera follows the same ring.
+// Panels are arranged on a circular arc that spans (N-1)/N of a full revolution.
+// This leaves exactly one panel-gap between the last and first panel,
+// so they never overlap despite being arranged on a ring.
+//
+// u=0 → top of circle (-π/2), u=1 → one-step before full wrap-around.
 
 function bezierPoint(u){
-  const vw = VW(), vh = VH();
+  const vw  = VW(), vh = VH();
+  // Radius: arc between consecutive panels ≈ 1 VW
   const R     = (vw * N) / (2 * Math.PI);
-  const angle = u * 2 * Math.PI - Math.PI / 2;   // start top, go clockwise
+  // Span (N-1)/N of the circle — leaves a gap so first ≠ last
+  const angle = u * 2 * Math.PI * ((N - 1) / N) - Math.PI / 2;
   return {
     x: R * Math.cos(angle),
     y: R * Math.sin(angle),
