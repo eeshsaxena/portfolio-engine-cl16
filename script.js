@@ -37,22 +37,28 @@ const world  = document.getElementById('world');
 const panels = Array.from(document.querySelectorAll('.panel'));
 const N      = panels.length;
 
-// ── CIRCULAR ORBIT PATH ──────────────────────────────────────
-// Panels are arranged on a circular arc that spans (N-1)/N of a full revolution.
-// This leaves exactly one panel-gap between the last and first panel,
-// so they never overlap despite being arranged on a ring.
+// ── S-CURVE PATH ─────────────────────────────────────────────
+// Panels descend vertically while oscillating left ↔ right in a sine wave.
 //
-// u=0 → top of circle (-π/2), u=1 → one-step before full wrap-around.
+//   x(u) = AX · sin(u · 2π)    → full sine = S shape (right → center → left → center)
+//   y(u) = u  · totalY          → linear vertical descent
+//
+// u=0.00 : (  0,    0) start top-centre
+// u=0.25 : (+AX, 0.25H) peak right   ← top arc of S
+// u=0.50 : (  0, 0.50H) crosses mid  ← waist of S
+// u=0.75 : (-AX, 0.75H) peak left    ← bottom arc of S
+// u=1.00 : (  0,    H)  end centre
+//
+// AX = 1.4 × VW  gives a dramatic visible swing.
+// Vertical span = (N-1) × VH × 0.9 keeps panels ~one viewport apart.
 
 function bezierPoint(u){
-  const vw  = VW(), vh = VH();
-  // Radius: arc between consecutive panels ≈ 1 VW
-  const R     = (vw * N) / (2 * Math.PI);
-  // Span (N-1)/N of the circle — leaves a gap so first ≠ last
-  const angle = u * 2 * Math.PI * ((N - 1) / N) - Math.PI / 2;
+  const vw = VW(), vh = VH();
+  const AX     = vw * 1.4;                 // horizontal amplitude
+  const totalY = vh * (N - 1) * 0.90;      // vertical span across all panels
   return {
-    x: R * Math.cos(angle),
-    y: R * Math.sin(angle),
+    x: AX * Math.sin(u * 2 * Math.PI),
+    y: u  * totalY,
   };
 }
 
