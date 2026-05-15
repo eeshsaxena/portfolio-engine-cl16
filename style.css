@@ -23,24 +23,25 @@ html,body{
 
 /* ── VERTICAL SCROLL INDICATOR (right edge) ─────────────────── */
 .v-scroll{
-  position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);
-  z-index:6500;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);
+  z-index:6500;display:flex;flex-direction:column;align-items:center;gap:.7rem;
   pointer-events:none;
 }
 .v-scroll-track{
-  width:2px;height:110px;
+  width:3px;height:60vh;
   background:rgba(0,0,0,.1);
-  border-radius:1px;position:relative;
+  border-radius:2px;position:relative;
 }
 .v-scroll-thumb{
   position:absolute;left:0;width:100%;
-  background:var(--red);border-radius:1px;
-  height:16%;top:0;
+  background:var(--red);border-radius:2px;
+  height:10%;top:0;
   transition:top .06s linear;
+  box-shadow:0 0 8px rgba(232,0,45,.4);
 }
 .v-scroll-label{
-  font-family:var(--fc);font-size:.52rem;font-weight:700;
-  letter-spacing:.18em;color:rgba(0,0,0,.3);
+  font-family:var(--fc);font-size:.55rem;font-weight:700;
+  letter-spacing:.22em;color:rgba(0,0,0,.28);
   writing-mode:vertical-rl;text-orientation:mixed;
   text-transform:uppercase;
 }

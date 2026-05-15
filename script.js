@@ -37,39 +37,23 @@ const world  = document.getElementById('world');
 const panels = Array.from(document.querySelectorAll('.panel'));
 const N      = panels.length;
 
-// ── SINE-ARCH PATH DEFINITION ────────────────────────────────
-// Instead of a one-directional Bézier, we use a sine arch:
-//   path(u) = diagonal(u)  +  sin(π·u) · SWING · perpendicular
-//
-// sin(π·u) is 0 at start, peaks at u=0.5 (midpoint), returns to 0 at end.
-// This means the path swings strongly to the side, then comes BACK
-// in the same direction — exactly "increases then decreases."
-//
-// The swing is perpendicular to the SE diagonal → NE direction (right & slightly up).
-// SWING controls how many viewport-widths the path bulges off the diagonal.
-const SWING = 2.5;
-const SPACING = 0.72; // panels are 72% of a viewport apart — closer together
+// ── CIRCULAR ORBIT PATH ──────────────────────────────────────
+// Panels are arranged in a perfect circle.
+// Radius R ensures arc-distance between panels ≈ 1 VW:
+//   arc = R·(2π/N) ≈ vw  →  R = vw·N/(2π)
+// u ∈ [0,1] sweeps a full 2π revolution from the top going clockwise.
+// Panel i is exactly at bezierPoint(i/(N-1)), camera follows the same ring.
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const ex = (N - 1) * vw * SPACING;
-  const ey = (N - 1) * vh * SPACING;
-
-  // Straight diagonal baseline
-  const bx = u * ex;
-  const by = u * ey;
-
-  // Arch via sin(π·√u):
-  //   sin(π·u)   peaks at u=0.5  → feels flat at the very start
-  //   sin(π·√u)  peaks at u=0.25 → curvature is felt immediately on first scroll
-  // Both are 0 at u=0 and u=1 (returns to diagonal), but √u front-loads the swing.
-  const arch = Math.sin(Math.PI * Math.sqrt(u)) * SWING * vw;
-
+  const R     = (vw * N) / (2 * Math.PI);
+  const angle = u * 2 * Math.PI - Math.PI / 2;   // start top, go clockwise
   return {
-    x: bx + arch,
-    y: by - arch * 0.35   // slight upward component for depth
+    x: R * Math.cos(angle),
+    y: R * Math.sin(angle),
   };
 }
+
 
 // Panel i sits at curve parameter u = i / (N-1)
 // Place each panel at its curve position
@@ -203,9 +187,9 @@ function render(){
   const pct = MAX_T > 0 ? (t / MAX_T) : 0;
   prog.style.width = (pct * 100) + '%';
 
-  // Vertical scroll thumb (84% of track is the travel range)
+  // Vertical scroll thumb — travels 90% of track (track=100%, thumb=10%)
   const vThumb = document.getElementById('v-thumb');
-  if(vThumb) vThumb.style.top = (pct * 84) + '%';
+  if(vThumb) vThumb.style.top = (pct * 90) + '%';
 
 
   // Scroll hint
