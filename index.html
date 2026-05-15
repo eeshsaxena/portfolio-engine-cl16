@@ -247,6 +247,39 @@
         </div>
       </section>
 
+      <!-- SECTION 3.5: CINEMATIC GALLERY (parallax) -->
+      <section id="section-gallery" class="panel panel-gallery">
+        <canvas id="streak-canvas" class="streak-canvas"></canvas>
+        <div class="gallery-photos">
+          <div class="gphoto gphoto-1" data-depth="0.4">
+            <img src="img_helmet.png" alt="Race moment" />
+          </div>
+          <div class="gphoto gphoto-2" data-depth="1">
+            <img src="img_cockpit.png" alt="Race moment" />
+          </div>
+          <div class="gphoto gphoto-3" data-depth="0.6">
+            <img src="img_training.png" alt="Race moment" />
+          </div>
+        </div>
+        <!-- F1 car silhouette SVG -->
+        <div class="gallery-car" id="gallery-car">
+          <svg viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="rgba(255,255,255,0.18)">
+              <rect x="30" y="28" width="160" height="10" rx="5"/>
+              <ellipse cx="60" cy="40" rx="12" ry="10"/>
+              <ellipse cx="160" cy="40" rx="12" ry="10"/>
+              <rect x="70" y="14" width="80" height="18" rx="6"/>
+              <rect x="10" y="30" width="30" height="5" rx="2"/>
+              <rect x="180" y="30" width="30" height="5" rx="2"/>
+              <rect x="90" y="8" width="40" height="8" rx="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="gallery-caption" id="gallery-caption">Monza — September 2019</div>
+        <div class="gallery-fade-left"></div>
+        <div class="gallery-fade-right"></div>
+      </section>
+
       <!-- SECTION 4: MOTORSPORT -->
       <section id="section-motorsport" class="panel panel-motorsport">
         <div class="panel-grid-bg"></div>
