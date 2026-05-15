@@ -139,12 +139,10 @@ html,body{
 .stag-dot{width:7px;height:7px;border-radius:50%;background:var(--dark);flex-shrink:0}
 .sec-tag span:last-child{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--dark);text-transform:uppercase}
 
-/* ── TRAIN PANEL HEADING (dedicated world panels, text slides with scroll) ── */
+/* ── TRAIN PANEL HEADING — CSS transition in/out ── */
 .train-heading{
   position:absolute;
   top:50%;left:0;right:0;
-  transform:translateY(-50%) translateX(0px);
-  will-change:transform;
   display:flex;
   align-items:baseline;
   gap:1.5rem;
@@ -153,6 +151,18 @@ html,body{
   pointer-events:none;
   user-select:none;
   overflow:visible;
+
+  /* Default: hidden below — slides up + fades in on .th-active */
+  transform:translateY(calc(-50% + 60px));
+  opacity:0;
+  transition:
+    transform 0.65s cubic-bezier(0.22,1,0.36,1),
+    opacity   0.55s cubic-bezier(0.22,1,0.36,1);
+}
+/* Active state: panel is centred in viewport */
+.train-heading.th-active{
+  transform:translateY(-50%);
+  opacity:1;
 }
 .th-num{
   font-family:var(--fc);

@@ -54,8 +54,8 @@ const N      = panels.length;
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const AY     = vh * 1.4;
-  const totalX = vw * (N - 1) * 0.90;
+  const AY     = vh * 1.1;               // vertical sine amplitude
+  const totalX = vw * (N - 1) * 1.3;    // 1.3×VW per step — no overlap
   return {
     x: u  * totalX,
     y: AY * Math.sin(u * 2 * Math.PI),
@@ -141,12 +141,13 @@ function applyParallax(t){
       heroTxt.style.transform = `translate(${hX}px,${hY}px)`;
     }
 
-    // Train-panel heading: slides left → right as you scroll through
-    // dt = -0.5 → text off-screen left, dt=0 → centred, dt=+0.5 → off-screen right
+    // Train-panel heading: CSS class-based transition (not scroll-driven)
+    // .th-active  →  visible (slide up + fade in)
+    // no class    →  hidden  (slide down + fade out)
     const trainHead = panel.querySelector('.train-heading');
     if(trainHead){
-      const tx = dt * VW() * 1.8;
-      trainHead.style.transform = `translateY(-50%) translateX(${tx}px)`;
+      // Panel is "in view" when dt is within ±0.38 of centre
+      trainHead.classList.toggle('th-active', Math.abs(dt) < 0.38);
     }
 
     // Depth-scatter project cards — 2D multi-speed parallax
