@@ -37,28 +37,28 @@ const world  = document.getElementById('world');
 const panels = Array.from(document.querySelectorAll('.panel'));
 const N      = panels.length;
 
-// ── S-CURVE PATH ─────────────────────────────────────────────
-// Panels descend vertically while oscillating left ↔ right in a sine wave.
+// ── HORIZONTAL S-CURVE PATH ──────────────────────────────────
+// Panels progress LEFT → RIGHT while oscillating UP ↔ DOWN.
 //
-//   x(u) = AX · sin(u · 2π)    → full sine = S shape (right → center → left → center)
-//   y(u) = u  · totalY          → linear vertical descent
+//   x(u) = u  · totalX          → linear horizontal progression
+//   y(u) = AY · sin(u · 2π)    → full sine = lying-S (down → mid → up → mid)
 //
-// u=0.00 : (  0,    0) start top-centre
-// u=0.25 : (+AX, 0.25H) peak right   ← top arc of S
-// u=0.50 : (  0, 0.50H) crosses mid  ← waist of S
-// u=0.75 : (-AX, 0.75H) peak left    ← bottom arc of S
-// u=1.00 : (  0,    H)  end centre
+// u=0.00 : (   0,   0)  start left-centre
+// u=0.25 : (0.25X, +AY) dip down         ← top arc of S (rotated)
+// u=0.50 : (0.50X,   0) crosses midline  ← waist
+// u=0.75 : (0.75X, -AY) rise up          ← bottom arc of S
+// u=1.00 : (   X,   0)  end right-centre
 //
-// AX = 1.4 × VW  gives a dramatic visible swing.
-// Vertical span = (N-1) × VH × 0.9 keeps panels ~one viewport apart.
+// AY = 1.4 × VH  for a dramatic visible vertical swing.
+// Horizontal span = (N-1) × VW × 0.9 keeps panels ~one viewport apart.
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const AX     = vw * 1.4;                 // horizontal amplitude
-  const totalY = vh * (N - 1) * 0.90;      // vertical span across all panels
+  const AY     = vh * 1.4;
+  const totalX = vw * (N - 1) * 0.90;
   return {
-    x: AX * Math.sin(u * 2 * Math.PI),
-    y: u  * totalY,
+    x: u  * totalX,
+    y: AY * Math.sin(u * 2 * Math.PI),
   };
 }
 
