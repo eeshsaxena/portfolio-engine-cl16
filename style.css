@@ -17,6 +17,35 @@ html,body{
 .cur{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
 .cur-f{position:fixed;width:32px;height:32px;border:1px solid rgba(255,255,255,.3);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
 
+/* ── SECTION TRANSITION (CL16 diagonal bar wipe) ──────────── */
+.trans-overlay{
+  position:fixed;inset:0;z-index:9800;pointer-events:none;overflow:hidden;
+}
+.trans-bar{
+  position:absolute;left:-110%;width:110%;
+  transform:skewX(-8deg);transform-origin:left center;
+}
+/* colours: alternating dark/red like CL16 */
+.tb1{top:0;      height:22%; background:var(--dark);}
+.tb2{top:20%;    height:18%; background:var(--red); }
+.tb3{top:36%;    height:24%; background:var(--dark);}
+.tb4{top:58%;    height:20%; background:var(--red); }
+.tb5{top:76%;    height:26%; background:var(--dark);}
+
+/* Wipe IN keyframe — bars sweep from left to right */
+@keyframes barIn{
+  0%  {left:-110%}
+  45% {left:0%}
+  55% {left:0%}
+  100%{left:110%}
+}
+/* Active: each bar animates with a staggered delay */
+.trans-overlay.wipe .tb1{animation:barIn 0.70s cubic-bezier(.77,0,.18,1) 0.00s both}
+.trans-overlay.wipe .tb2{animation:barIn 0.70s cubic-bezier(.77,0,.18,1) 0.06s both}
+.trans-overlay.wipe .tb3{animation:barIn 0.70s cubic-bezier(.77,0,.18,1) 0.03s both}
+.trans-overlay.wipe .tb4{animation:barIn 0.70s cubic-bezier(.77,0,.18,1) 0.09s both}
+.trans-overlay.wipe .tb5{animation:barIn 0.70s cubic-bezier(.77,0,.18,1) 0.05s both}
+
 /* ── PROGRESS (horizontal bottom) ───────────────────────────── */
 .prog-wrap{position:fixed;bottom:0;left:0;width:100%;height:2px;background:rgba(0,0,0,.06);z-index:9000}
 .prog{height:100%;background:var(--red);width:0;transition:width .08s linear}

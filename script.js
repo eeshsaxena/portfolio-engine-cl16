@@ -54,8 +54,8 @@ const N      = panels.length;
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const AY     = vh * 1.1;               // vertical sine amplitude
-  const totalX = vw * (N - 1) * 1.3;    // 1.3×VW per step — no overlap
+  const AY     = vh * 1.8;            // big vertical swing — clearly felt S-curve
+  const totalX = vw * (N - 1) * 1.3;
   return {
     x: u  * totalX,
     y: AY * Math.sin(u * 2 * Math.PI),
@@ -164,6 +164,21 @@ function applyParallax(t){
   });
 }
 
+// ── SECTION TRANSITION ────────────────────────────────────────
+const transOverlay = document.getElementById('trans-overlay');
+let lastRoundedT   = 0;
+let wipeTimeout    = null;
+
+function triggerWipe(){
+  // Remove then re-add .wipe to restart the CSS animation
+  transOverlay.classList.remove('wipe');
+  void transOverlay.offsetWidth;  // force reflow
+  transOverlay.classList.add('wipe');
+  // Auto-remove after animation completes (longest bar: 0.09s delay + 0.70s = 0.79s)
+  clearTimeout(wipeTimeout);
+  wipeTimeout = setTimeout(()=> transOverlay.classList.remove('wipe'), 850);
+}
+
 // ── MAIN RENDER LOOP ──────────────────────────────────────────
 function render(){
   currentT += (targetT - currentT) * EASE;
@@ -187,6 +202,13 @@ function render(){
 
   // Scroll hint
   scrollHint.classList.toggle('gone', t > 0.1);
+
+  // Detect panel change → fire bar-wipe transition
+  const roundedT = Math.round(t);
+  if(roundedT !== lastRoundedT){
+    lastRoundedT = roundedT;
+    triggerWipe();
+  }
 
   applyParallax(t);
   requestAnimationFrame(render);
