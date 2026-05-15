@@ -114,9 +114,29 @@ html,body{
 @keyframes gridPan{0%{background-position:0 0}100%{background-position:60px 60px}}
 
 /* ── SEC TAG ─────────────────────────────────── */
-.sec-tag{position:absolute;top:5rem;left:2.2rem;z-index:5;display:flex;align-items:center;gap:.65rem}
+.sec-tag{position:absolute;top:4.8rem;left:2.2rem;z-index:5;display:flex;align-items:center;gap:.65rem}
 .stag-dot{width:7px;height:7px;border-radius:50%;background:var(--dark);flex-shrink:0}
 .sec-tag span:last-child{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--dark);text-transform:uppercase}
+
+/* ── SECTION BANNER (horizontal label at top of each middle panel) ── */
+.section-banner{
+  position:absolute;top:0;left:0;right:0;z-index:6;
+  display:flex;align-items:center;gap:1.2rem;
+  height:3rem;padding:0 2rem;
+  background:var(--dark);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.sb-num{
+  font-family:var(--fc);font-size:.6rem;font-weight:700;
+  letter-spacing:.2em;color:var(--red);white-space:nowrap;flex-shrink:0
+}
+.sb-vr{width:1px;height:1rem;background:rgba(255,255,255,.18);flex-shrink:0}
+.sb-name{
+  font-family:var(--fc);font-size:.68rem;font-weight:700;
+  letter-spacing:.3em;color:rgba(255,255,255,.65);
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0
+}
+.sb-line{flex:1;height:1px;background:rgba(255,255,255,.08)}
 
 /* ══════════ HERO ══════════ */
 .hero-red-corner{

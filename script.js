@@ -47,12 +47,13 @@ const N      = panels.length;
 //
 // The swing is perpendicular to the SE diagonal → NE direction (right & slightly up).
 // SWING controls how many viewport-widths the path bulges off the diagonal.
-const SWING = 2.5; // 2.5×VW bulge at midpoint — very dramatic and clearly felt
+const SWING = 2.5;
+const SPACING = 0.72; // panels are 72% of a viewport apart — closer together
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const ex = (N - 1) * vw;
-  const ey = (N - 1) * vh;
+  const ex = (N - 1) * vw * SPACING;
+  const ey = (N - 1) * vh * SPACING;
 
   // Straight diagonal baseline
   const bx = u * ex;
