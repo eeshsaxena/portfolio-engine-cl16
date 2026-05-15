@@ -141,32 +141,16 @@ function applyParallax(t){
       trainHead.style.transform = `translateY(-50%) translateX(${tx}px)`;
     }
 
-    // Depth-scatter project cards — 3D circular depth orbit
-    // Each card moves on a curved arc (not flat line) with rotateY + scale
+    // Depth-scatter project cards — 2D multi-speed parallax
+    // Depth illusion = size difference + speed difference (no 3D rotation)
     panel.querySelectorAll('.proj-scatter-item').forEach(item => {
-      const sx  = parseFloat(item.dataset.sx ?? 0.5);
-      const sy  = parseFloat(item.dataset.sy ?? 0.15);
-
-      // X: linear but speed-weighted
+      const sx = parseFloat(item.dataset.sx ?? 0.5);
+      const sy = parseFloat(item.dataset.sy ?? 0.12);
       const tx = -dt * VW() * sx;
-
-      // Y: quadratic arc — items dip/rise as they pass through center
-      // dt=0 → ty=0 (at rest); dt=±1 → ty = positive (arc low)
-      const ty = (dt * dt * VH() * 0.25) - (dt * VH() * sy);
-
-      // Depth: Z oscillates giving circular feel
-      // foreground (sx≈1) goes deeper; background (sx≈0.2) stays flat
-      const tz = Math.sin(dt * Math.PI * 0.5) * 280 * sx;
-
-      // Scale: items are smaller when off-center (approaching/leaving)
-      const scale = 1 - Math.abs(dt) * 0.22 * (1 - sx * 0.5);
-
-      // Y-axis rotation: background rotates more (parallax perspective)
-      const rotY = dt * 18 * (1.2 - sx);
-
-      item.style.transform =
-        `translate(${tx}px, ${ty}px) translateZ(${tz}px)
-         rotateY(${rotY}deg) scale(${Math.max(0.5, scale)})`;
+      const ty = -dt * VH() * sy;
+      // Subtle scale: near cards (high sx) slightly bigger when centered
+      const scale = 1 + (1 - Math.abs(dt)) * (sx - 0.2) * 0.06;
+      item.style.transform = `translate(${tx}px, ${ty}px) scale(${Math.max(0.85, scale)})`;
     });
   });
 }

@@ -326,8 +326,7 @@ html,body{
 /* ══════════ SCATTERED PROJECTS (depth parallax) ══════════ */
 .proj-scatter{
   position:absolute;inset:0;z-index:2;pointer-events:none;
-  perspective:1000px;perspective-origin:50% 50%;
-  transform-style:preserve-3d;
+  /* No CSS perspective — depth illusion is purely from size + speed difference */
 }
 .proj-scatter-item{
   position:absolute;
