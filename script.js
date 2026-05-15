@@ -54,7 +54,7 @@ const N      = panels.length;
 
 function bezierPoint(u){
   const vw = VW(), vh = VH();
-  const AY     = vh * 1.8;            // big vertical swing — clearly felt S-curve
+  const AY     = vh * 2.8;            // very dramatic S-curve swing
   const totalX = vw * (N - 1) * 1.3;
   return {
     x: u  * totalX,
