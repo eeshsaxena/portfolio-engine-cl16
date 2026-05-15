@@ -148,54 +148,14 @@ function applyParallax(t){
       const hY = dt * VH() * 0.05;
       heroTxt.style.transform = `translate(${hX}px,${hY}px)`;
     }
-  });
-}
 
-// ── TRAIN LABELS ─────────────────────────────────────────────────
-// One label per transition: slides from left to right as you scroll
-// between panel i and panel i+1, perfectly tracking wheel speed.
-const TRAIN_DATA = [
-  { num:'01', text:'ABOUT ME' },
-  { num:'02', text:'SKILLS & TOOLS' },
-  { num:'03', text:'PHILOSOPHY' },
-  { num:'04', text:'SELECTED WORK' },
-  { num:'05', text:'EXPERIENCE' },
-  { num:'06', text:'CONTACT' },
-];
-
-const trainEls = TRAIN_DATA.map(({ num, text }) => {
-  const el = document.createElement('div');
-  el.className = 'trans-label';
-  el.innerHTML = `
-    <div class="trans-inner">
-      <span class="trans-num">${num}</span>
-      <span class="trans-text">${text}</span>
-    </div>`;
-  document.body.appendChild(el);
-  return el;
-});
-
-function updateTrainLabels(t){
-  trainEls.forEach((el, i)=>{
-    // Label i is active during transition from panel i → panel i+1
-    // i.e. when t ∈ (i, i+1)
-    const frac = t - i;          // 0 at panel i, 1 at panel i+1
-
-    if(frac <= 0 || frac >= 1){
-      el.style.opacity = '0';
-      return;
+    // Train-panel heading: slides left → right as you scroll through
+    // dt = -0.5 → text off-screen left, dt=0 → centred, dt=+0.5 → off-screen right
+    const trainHead = panel.querySelector('.train-heading');
+    if(trainHead){
+      const tx = dt * VW() * 1.8;
+      trainHead.style.transform = `translateY(-50%) translateX(${tx}px)`;
     }
-
-    // Slide: -VW*1.3 → 0 → +VW*1.3  as frac goes 0→1
-    // At frac=0.5 the text is perfectly centred on screen
-    const tx = (frac - 0.5) * window.innerWidth * 2.6;
-    el.querySelector('.trans-inner').style.transform = `translateX(${tx}px)`;
-
-    // Fade in for first 18%, full opacity mid, fade out last 18%
-    const fade = frac < 0.18 ? frac / 0.18
-               : frac > 0.82 ? (1 - frac) / 0.18
-               : 1;
-    el.style.opacity = String(Math.min(1, fade));
   });
 }
 
@@ -207,7 +167,6 @@ function render(){
   const t = currentT;
 
   // Camera follows the same Bézier arc as the panels
-  // t ∈ [0, N-1] → u ∈ [0, 1]
   const u   = MAX_T > 0 ? t / MAX_T : 0;
   const pos = bezierPoint(u);
   world.style.transform = `translate(${-pos.x}px,${-pos.y}px)`;
@@ -219,7 +178,6 @@ function render(){
   scrollHint.classList.toggle('gone', t > 0.1);
 
   applyParallax(t);
-  updateTrainLabels(t);
   requestAnimationFrame(render);
 }
 render();

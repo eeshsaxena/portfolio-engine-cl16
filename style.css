@@ -118,40 +118,38 @@ html,body{
 .stag-dot{width:7px;height:7px;border-radius:50%;background:var(--dark);flex-shrink:0}
 .sec-tag span:last-child{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--dark);text-transform:uppercase}
 
-/* ── TRAIN LABELS (scroll-driven, slide left→right between sections) ── */
-.trans-label{
-  position:fixed;
+/* ── TRAIN PANEL HEADING (dedicated world panels, text slides with scroll) ── */
+.train-heading{
+  position:absolute;
   top:50%;left:0;right:0;
-  transform:translateY(-50%);
-  z-index:5500;
-  pointer-events:none;
-  opacity:0;
-  overflow:visible;
-}
-.trans-inner{
+  transform:translateY(-50%) translateX(0px);
+  will-change:transform;
   display:flex;
   align-items:baseline;
-  gap:1.2rem;
+  gap:1.5rem;
+  padding:0 5rem;
   white-space:nowrap;
-  will-change:transform;
-  padding:0 3rem;
+  pointer-events:none;
+  user-select:none;
+  overflow:visible;
 }
-.trans-num{
+.th-num{
   font-family:var(--fc);
-  font-size:clamp(1.2rem,2.5vw,3rem);
+  font-size:clamp(1.5rem,3vw,4rem);
   font-weight:700;
   color:var(--red);
   letter-spacing:.2em;
   flex-shrink:0;
 }
-.trans-text{
+.th-text{
   font-family:var(--fc);
-  font-size:clamp(3.5rem,10vw,13rem);
+  font-size:clamp(4rem,12vw,16rem);
   font-weight:900;
   letter-spacing:-.03em;
   color:var(--dark);
   line-height:1;
 }
+.th-text-light{ color:var(--white); }
 
 /* ══════════ HERO ══════════ */
 .hero-red-corner{
