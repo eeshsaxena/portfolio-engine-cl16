@@ -156,6 +156,15 @@ function applyParallax(t){
       const tx = dt * VW() * 1.8;
       trainHead.style.transform = `translateY(-50%) translateX(${tx}px)`;
     }
+
+    // Depth-scatter project cards — each moves at its own speed
+    panel.querySelectorAll('.proj-scatter-item').forEach(item => {
+      const sx = parseFloat(item.dataset.sx ?? 0.5);
+      const sy = parseFloat(item.dataset.sy ?? 0.15);
+      const tx = -dt * VW() * sx;
+      const ty = -dt * VH() * sy;
+      item.style.transform = `translate(${tx}px,${ty}px)`;
+    });
   });
 }
 

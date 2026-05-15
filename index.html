@@ -291,64 +291,53 @@
     </div>
 
     <!-- ─────────────────────────────────────────────────────────
-         PANEL 4 — PROJECTS
+         PANEL 4 — PROJECTS (depth scatter)
          ───────────────────────────────────────────────────────── -->
     <div class="panel" id="p4" style="left:400vw;top:400vh;width:100vw;height:100vh">
       <div class="p-bg">
         <div class="line-grid"></div>
       </div>
-      <div class="sec-tag"><span class="stag-dot"></span><span>PROJECTS</span></div>
 
-      <div class="proj-wrap">
-        <!-- Side text -->
-        <div class="proj-side">
-          <div class="proj-heading">SELECTED<br>WORK</div>
-          <p class="moto-intro">A curated selection of projects spanning product design, full-stack engineering, and data-driven applications.</p>
-          <p class="moto-body">Each project starts with a problem worth solving — and ends with a product worth using.</p>
-          <a href="#" class="proj-cta">View All Projects →</a>
-        </div>
+      <!-- Corner label -->
+      <div class="psc-section-label">Selected Work · 2022 — 2024</div>
+      <div class="psc-count">03 Projects</div>
 
-        <!-- Project cards -->
-        <div class="proj-cards">
-          <div class="proj-card">
-            <div class="proj-img-wrap">
-              <img src="img_proj1.png" alt="ShopFlow E-Commerce" />
-              <div class="proj-overlay">
-                <span class="proj-tag">React · Node · Stripe</span>
-              </div>
-            </div>
-            <div class="proj-meta">
-              <div class="proj-name">ShopFlow</div>
-              <div class="proj-desc">E-commerce platform with real-time inventory and AI-powered recommendations</div>
-            </div>
-          </div>
+      <!-- Scattered depth cards — data-sx/sy = parallax speed per axis -->
+      <div class="proj-scatter">
 
-          <div class="proj-card">
-            <div class="proj-img-wrap">
-              <img src="img_proj2.png" alt="PulseApp Mobile" />
-              <div class="proj-overlay">
-                <span class="proj-tag">React Native · Firebase</span>
-              </div>
-            </div>
-            <div class="proj-meta">
-              <div class="proj-name">PulseApp</div>
-              <div class="proj-desc">Cross-platform fintech mobile app with biometric auth and live market data</div>
-            </div>
-          </div>
-
-          <div class="proj-card proj-card-red">
-            <div class="proj-img-wrap">
-              <img src="img_proj3.png" alt="NovaDash Analytics" />
-              <div class="proj-overlay">
-                <span class="proj-tag">Python · D3.js · AWS</span>
-              </div>
-            </div>
-            <div class="proj-meta">
-              <div class="proj-name">NovaDash</div>
-              <div class="proj-desc">Real-time analytics dashboard processing 10M+ events per day for enterprise</div>
-            </div>
+        <!-- Card 1: Foreground, large, fastest (depth = 1) -->
+        <div class="proj-scatter-item"
+             data-sx="1.1" data-sy="0.18"
+             style="left:30%;top:14%;width:360px;height:260px">
+          <img src="img_proj1.png" alt="ShopFlow" />
+          <div class="psi-info">
+            <span class="psi-num">01</span>
+            <span class="psi-name">ShopFlow</span>
           </div>
         </div>
+
+        <!-- Card 2: Mid-ground, medium speed (depth = 2) -->
+        <div class="proj-scatter-item"
+             data-sx="0.55" data-sy="0.28"
+             style="left:56%;top:40%;width:230px;height:170px">
+          <img src="img_proj2.png" alt="PulseApp" />
+          <div class="psi-info">
+            <span class="psi-num">02</span>
+            <span class="psi-name">PulseApp</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Background, small, slowest (depth = 3) -->
+        <div class="proj-scatter-item"
+             data-sx="0.22" data-sy="0.08"
+             style="left:12%;top:48%;width:175px;height:135px">
+          <img src="img_proj3.png" alt="NovaDash" />
+          <div class="psi-info">
+            <span class="psi-num">03</span>
+            <span class="psi-name">NovaDash</span>
+          </div>
+        </div>
+
       </div>
     </div>
 
