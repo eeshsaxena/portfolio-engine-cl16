@@ -106,27 +106,23 @@ html,body{
 }
 
 /* ── PANELS ──────────────────────────────────── */
+/* ── PANELS ──────────────────────────────── */
 .panel{
   position:absolute;
-  overflow:hidden;
+  overflow:visible;       /* no hard frame edge */
+  background:transparent; /* body grid shows through */
 }
 
 /* ── SHARED BACKGROUNDS ──────────────────────── */
-.p-bg{position:absolute;inset:0;z-index:0}
-.p-bg-light{background:var(--light)}
+.p-bg{position:absolute;inset:0;z-index:0;background:transparent}
+.p-bg-light{background:transparent}
 .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .bg-img-hero{object-position:center 30%}
 .bg-darken{filter:brightness(.4) saturate(1.1)}
 .bg-dark-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,7,16,.85) 0%,rgba(7,7,16,.4) 60%,rgba(7,7,16,.65) 100%)}
 .dot-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1px);background-size:26px 26px}
-.line-grid{
-  position:absolute;inset:0;
-  background-color:#fff;
-  background-image:
-    linear-gradient(rgba(0,0,0,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.08) 1px, transparent 1px);
-  background-size:64px 64px;
-}
+/* .line-grid hidden — body already has identical white+grid background */
+.line-grid{ display:none; }
 
 /* Animated hero grid overlay */
 .hero-grid-overlay{
