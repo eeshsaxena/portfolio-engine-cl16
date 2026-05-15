@@ -319,45 +319,59 @@ html,body{
   color:rgba(255,255,255,.4);text-transform:uppercase
 }
 
-/* ══════════ SCATTERED PROJECTS (depth parallax) ══════════ */
-.proj-scatter{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  /* No CSS perspective — depth illusion is purely from size + speed difference */
+/* ══════════ PROJECT SLIDES (full-screen, one per project) ══════════ */
+.proj-slide-wrap{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:stretch;
 }
-.proj-scatter-item{
-  position:absolute;
-  will-change:transform;
-  pointer-events:auto;cursor:none;
+/* Flipped variant — image left, info right */
+.proj-slide-wrap--flip{ flex-direction:row-reverse; }
+
+.proj-slide-info{
+  flex:0 0 42%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 3.5rem 5rem 4rem;
+  gap:1.2rem;
+}
+.proj-slide-img{
+  flex:1;
   overflow:hidden;
-  box-shadow:0 6px 32px rgba(0,0,0,.13);
+  position:relative;
 }
-.proj-scatter-item img{
+.proj-slide-img img{
   width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s ease;
 }
-.psi-info{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:.55rem .8rem;
-  background:linear-gradient(to top,rgba(7,7,16,.85) 0%,transparent 100%);
-  display:flex;align-items:baseline;gap:.55rem;
+.proj-slide-wrap:hover .proj-slide-img img{ transform:scale(1.04); }
+
+.psl-num{
+  font-family:var(--fc);font-size:.65rem;font-weight:700;
+  letter-spacing:.3em;color:var(--red);text-transform:uppercase;
 }
-.psi-num{
-  font-family:var(--fc);font-size:.55rem;font-weight:700;
-  color:var(--red);letter-spacing:.18em;flex-shrink:0;
+.psl-title{
+  font-family:var(--fc);font-weight:900;
+  font-size:clamp(4rem,9vw,11rem);
+  line-height:.86;letter-spacing:-.03em;
+  color:var(--dark);
 }
-.psi-name{
-  font-family:var(--fc);font-size:.95rem;font-weight:900;
-  color:#fff;letter-spacing:-.01em;
+.psl-tags{
+  font-family:var(--fc);font-size:.72rem;font-weight:700;
+  letter-spacing:.15em;color:rgba(0,0,0,.4);
+  text-transform:uppercase;
+  border-left:2px solid var(--red);padding-left:.8rem;
 }
-.psc-section-label{
-  position:absolute;top:2rem;left:2.5rem;z-index:3;
-  font-family:var(--fc);font-size:.6rem;font-weight:700;
-  letter-spacing:.28em;color:rgba(0,0,0,.35);text-transform:uppercase;
+.psl-desc{
+  font-family:var(--fb);font-size:.9rem;line-height:1.7;
+  color:rgba(0,0,0,.6);max-width:340px;
 }
-.psc-count{
-  position:absolute;bottom:2rem;right:2.5rem;z-index:3;
-  font-family:var(--fc);font-size:.6rem;font-weight:700;
-  letter-spacing:.22em;color:rgba(0,0,0,.25);text-transform:uppercase;
+.psl-link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--fc);font-size:.78rem;font-weight:700;
+  letter-spacing:.14em;color:var(--dark);text-decoration:none;cursor:none;
+  border-bottom:1.5px solid var(--dark);padding-bottom:.25rem;
+  width:fit-content;transition:color .2s,border-color .2s;
 }
+.psl-link:hover{color:var(--red);border-color:var(--red);}
 
 /* ══════════ EXPERIENCE ══════════ */
 .exp-wrap{
