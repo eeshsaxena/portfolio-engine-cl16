@@ -118,25 +118,40 @@ html,body{
 .stag-dot{width:7px;height:7px;border-radius:50%;background:var(--dark);flex-shrink:0}
 .sec-tag span:last-child{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--dark);text-transform:uppercase}
 
-/* ── SECTION BANNER (horizontal label at top of each middle panel) ── */
-.section-banner{
-  position:absolute;top:0;left:0;right:0;z-index:6;
-  display:flex;align-items:center;gap:1.2rem;
-  height:3rem;padding:0 2rem;
-  background:var(--dark);
-  border-bottom:1px solid rgba(255,255,255,.06);
+/* ── TRAIN LABELS (scroll-driven, slide left→right between sections) ── */
+.trans-label{
+  position:fixed;
+  top:50%;left:0;right:0;
+  transform:translateY(-50%);
+  z-index:5500;
+  pointer-events:none;
+  opacity:0;
+  overflow:visible;
 }
-.sb-num{
-  font-family:var(--fc);font-size:.6rem;font-weight:700;
-  letter-spacing:.2em;color:var(--red);white-space:nowrap;flex-shrink:0
+.trans-inner{
+  display:flex;
+  align-items:baseline;
+  gap:1.2rem;
+  white-space:nowrap;
+  will-change:transform;
+  padding:0 3rem;
 }
-.sb-vr{width:1px;height:1rem;background:rgba(255,255,255,.18);flex-shrink:0}
-.sb-name{
-  font-family:var(--fc);font-size:.68rem;font-weight:700;
-  letter-spacing:.3em;color:rgba(255,255,255,.65);
-  text-transform:uppercase;white-space:nowrap;flex-shrink:0
+.trans-num{
+  font-family:var(--fc);
+  font-size:clamp(1.2rem,2.5vw,3rem);
+  font-weight:700;
+  color:var(--red);
+  letter-spacing:.2em;
+  flex-shrink:0;
 }
-.sb-line{flex:1;height:1px;background:rgba(255,255,255,.08)}
+.trans-text{
+  font-family:var(--fc);
+  font-size:clamp(3.5rem,10vw,13rem);
+  font-weight:900;
+  letter-spacing:-.03em;
+  color:var(--dark);
+  line-height:1;
+}
 
 /* ══════════ HERO ══════════ */
 .hero-red-corner{
