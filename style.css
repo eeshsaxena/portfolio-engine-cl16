@@ -186,13 +186,13 @@ html,body{
 
 /* ══════════ SKILLS ══════════ */
 .life-title{
-  position:absolute;top:50%;left:2rem;transform:translateY(-50%);
-  font-family:var(--fc);font-size:clamp(4rem,11vw,12rem);font-weight:900;
+  position:absolute;top:44%;left:2rem;transform:translateY(-50%);
+  font-family:var(--fc);font-size:clamp(3rem,8.5vw,10rem);font-weight:900;
   line-height:.84;letter-spacing:-.02em;color:rgba(0,0,0,.07);
   pointer-events:none;user-select:none;z-index:1
 }
 .life-cards{
-  position:absolute;bottom:2rem;left:2rem;right:2rem;z-index:2;
+  position:absolute;bottom:5rem;left:2rem;right:2rem;z-index:2;
   display:grid;grid-template-columns:repeat(4,1fr);gap:1rem
 }
 .lc{
