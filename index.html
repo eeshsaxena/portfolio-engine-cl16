@@ -4,13 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eesh Saxena — Creative Developer</title>
-  <meta name="description" content="Full Stack Developer & UI Designer. Crafting beautiful, high-performance digital experiences that live at the intersection of code and design." />
+  <meta name="description" content="Full Stack Developer & UI Designer. Crafting beautiful, high-performance digital experiences at the intersection of code and design." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- ── PRELOADER ──────────────────────────────────────────────── -->
+  <div id="preloader" class="preloader">
+    <div class="pre-logo">ES</div>
+    <div class="pre-bar-wrap"><div id="pre-bar" class="pre-bar"></div></div>
+    <div class="pre-num"><span id="pre-count">0</span><span class="pre-pct">%</span></div>
+    <div class="pre-label">LOADING PORTFOLIO</div>
+    <div class="pre-panels">
+      <div class="pre-panel pp1"></div>
+      <div class="pre-panel pp2"></div>
+    </div>
+  </div>
 
   <!-- ── NAV OVERLAY ──────────────────────────────────────────── -->
   <div id="nav-overlay" class="nav-overlay">
@@ -20,17 +32,18 @@
       </button>
       <nav>
         <a class="nav-ch" data-idx="0"><em>00</em><span>Home</span></a>
-        <a class="nav-ch" data-idx="1"><em>01</em><span>About</span></a>
-        <a class="nav-ch" data-idx="2"><em>02</em><span>Skills</span></a>
-        <a class="nav-ch" data-idx="3"><em>03</em><span>Projects</span></a>
-        <a class="nav-ch" data-idx="4"><em>04</em><span>Experience</span></a>
-        <a class="nav-ch" data-idx="5"><em>05</em><span>Contact</span></a>
+        <a class="nav-ch" data-idx="2"><em>01</em><span>About</span></a>
+        <a class="nav-ch" data-idx="4"><em>02</em><span>Skills</span></a>
+        <a class="nav-ch" data-idx="6"><em>03</em><span>Philosophy</span></a>
+        <a class="nav-ch" data-idx="8"><em>04</em><span>Projects</span></a>
+        <a class="nav-ch" data-idx="12"><em>05</em><span>Experience</span></a>
+        <a class="nav-ch" data-idx="14"><em>06</em><span>Contact</span></a>
       </nav>
       <div class="nav-footer">
         <a href="mailto:eeshsaxena@gmail.com">Email</a>
-        <a href="#" target="_blank">GitHub</a>
-        <a href="#" target="_blank">LinkedIn</a>
-        <a href="#" target="_blank">Dribbble</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
       </div>
       <div class="nav-lang">
         <a class="active">EN</a><a>JP</a><a>FR</a>
@@ -49,7 +62,7 @@
       <button id="chapters-btn" class="ch-toggle">
         SECTIONS <svg width="10" height="7" viewBox="0 0 10 7"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
       </button>
-      <button id="menu-btn" class="menu-btn" aria-label="Menu">
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu">
         <span></span><span></span>
       </button>
     </div>
@@ -61,44 +74,57 @@
     <span>SCROLL TO EXPLORE</span>
   </div>
 
-  <!-- ── HIRE ME BUTTON (fixed bottom right) ──────────────────── -->
+  <!-- ── HIRE ME BUTTON ────────────────────────────────────────── -->
   <a id="know-btn" class="know-btn" href="mailto:eeshsaxena@gmail.com">
     <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     HIRE ME
   </a>
 
+  <!-- ── PANEL INDEX LABEL ──────────────────────────────────────── -->
+  <div class="panel-label-wrap">
+    <span id="panel-index" class="panel-index">01</span>
+    <span class="panel-sep">/</span>
+    <span class="panel-total">08</span>
+  </div>
+
   <!-- ════════════════════════════════════════════════════════════
-       CURVED ARC SCROLL WORLD — 7 panels along the sine-arch path
+       CURVED ARC SCROLL WORLD — panels along a sine-arch path
        ════════════════════════════════════════════════════════════ -->
   <div id="world" class="world">
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 0 — HERO
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p0" style="left:0;top:0;width:100vw;height:100vh">
+    <!-- ── PANEL 0 — HERO ────────────────────────────────────────── -->
+    <div class="panel" id="p0">
       <div class="p-bg">
-        <img src="img_hero.png" alt="" class="bg-img bg-img-hero" />
+        <img src="img_hero.png" alt="Hero background" class="bg-img bg-img-hero" />
         <div class="bg-dark-overlay"></div>
-        <!-- Animated grid overlay -->
         <div class="hero-grid-overlay"></div>
       </div>
-      <div class="hero-text">
-        <div class="ht-row">CREATIVE</div>
-        <div class="ht-row ht-row2">DEVELOPER</div>
-      </div>
-      <!-- Hero sub-label -->
-      <div class="hero-tagline">Full Stack Engineer &amp; UI Designer</div>
+
       <!-- Red corner accent -->
       <div class="hero-red-corner"></div>
+
       <!-- Availability badge -->
       <div class="avail-badge">
         <span class="avail-dot"></span>
         Available for new projects
       </div>
+
+      <div class="hero-text">
+        <div class="ht-eyebrow">FULL STACK ENGINEER &amp; UI DESIGNER</div>
+        <div class="ht-row">CREATIVE</div>
+        <div class="ht-row ht-row2">DEVELOPER</div>
+        <div class="ht-sub">Building the web, one pixel at a time.</div>
+      </div>
+
+      <!-- Scroll cue bottom -->
+      <div class="hero-scroll-cue">
+        <span>SCROLL</span>
+        <div class="hsc-line"></div>
+      </div>
     </div>
 
-    <!-- ── TRAIN PANEL: 01 ABOUT ME ─────────────────────────── -->
-    <div class="panel" style="left:50vw;top:50vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 01 ABOUT ME ─────────────────────────────── -->
+    <div class="panel train-panel" id="tp1">
       <div class="p-bg"><div class="line-grid"></div></div>
       <div class="train-heading">
         <span class="th-num">01</span>
@@ -106,66 +132,61 @@
       </div>
     </div>
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 1 — ABOUT
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p1" style="left:100vw;top:100vh;width:100vw;height:100vh">
-      <div class="p-bg">
-        <div class="line-grid"></div>
-      </div>
-
+    <!-- ── PANEL 1 — ABOUT ───────────────────────────────────────── -->
+    <div class="panel" id="p1">
+      <div class="p-bg"><div class="line-grid"></div></div>
 
       <div class="driver-row">
         <!-- Stats card 1 -->
         <div class="dc">
           <div class="dc-label">Experience</div>
-          <div class="dc-stat">5+</div>
-          <div class="dc-label">Years</div>
+          <div class="dc-stat">3<span class="dc-plus">+</span></div>
+          <div class="dc-label">Years in Industry</div>
           <div class="dc-line"></div>
-          <div class="dc-pair"><b>Based In</b><span>San Francisco,<br>California</span></div>
+          <div class="dc-pair"><b>Based In</b><span>India</span></div>
           <div class="dc-pair"><b>Availability</b><span>Open to Offers</span></div>
-          <div class="dc-pair"><b>Languages</b><span>EN · JP · FR</span></div>
+          <div class="dc-pair"><b>Languages</b><span>EN · HI</span></div>
         </div>
 
         <!-- Stats card 2 -->
         <div class="dc">
           <div class="dc-label">Projects Shipped</div>
-          <div class="dc-stat">42</div>
+          <div class="dc-stat">20<span class="dc-plus">+</span></div>
           <div class="dc-line"></div>
-          <div class="dc-label" style="margin-top:1rem">Open Source Repos</div>
-          <div class="dc-stat">18</div>
+          <div class="dc-label" style="margin-top:1rem">GitHub Repos</div>
+          <div class="dc-stat">15<span class="dc-plus">+</span></div>
           <div class="dc-line"></div>
           <div class="dc-label" style="margin-top:1rem">Happy Clients</div>
-          <div class="dc-stat">30</div>
+          <div class="dc-stat">12</div>
         </div>
 
-        <!-- Bio + photo card -->
+        <!-- Photo card -->
         <div class="dc dc-photo-card">
-          <img src="img_proj1.png" alt="Alex Morgan" style="height:140px" />
+          <img src="img_proj1.png" alt="Eesh Saxena" />
           <div class="dc-photo-info">
             Full Stack Developer
-            <div class="dc-photo-nav"><button>←</button><button>→</button></div>
+            <div class="dc-photo-nav"><button aria-label="prev">←</button><button aria-label="next">→</button></div>
           </div>
           <div class="dc-line"></div>
           <div class="dc-label">Stack Focus</div>
-          <div class="dc-16" style="font-size:1.6rem;line-height:1.1">React<br>Node</div>
+          <div class="dc-16">React<br>Node</div>
         </div>
 
-        <!-- Long bio card -->
+        <!-- Bio card -->
         <div class="dc" style="flex:1.6">
           <div class="dc-label">Who I Am</div>
-          <div class="dc-big" style="font-size:1.1rem;margin-bottom:.8rem">
-            I build fast, beautiful, and accessible digital products that push what's possible on the web.
+          <div class="dc-big">I build fast, beautiful &amp; accessible digital products that push what's possible on the web.</div>
+          <p class="dc-body">With a background spanning front-end engineering, back-end architecture, and interface design, I bridge the gap between pixel-perfect visuals and high-performance code. I've shipped products used by thousands — from startup MVPs to enterprise platforms.</p>
+          <div class="dc-line"></div>
+          <div class="dc-cta-row">
+            <a href="mailto:eeshsaxena@gmail.com" class="dc-cta">LET'S WORK →</a>
           </div>
-          <p style="font-family:var(--fb);font-size:.82rem;line-height:1.7;color:rgba(0,0,0,.55)">
-            With a background spanning front-end engineering, back-end architecture, and interface design, I bridge the gap between pixel-perfect visuals and high-performance code. I've shipped products used by millions — from startup MVPs to enterprise platforms.
-          </p>
         </div>
       </div>
     </div>
 
-    <!-- ── TRAIN PANEL: 02 SKILLS & TOOLS ──────────────────── -->
-    <div class="panel" style="left:150vw;top:150vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 02 SKILLS & TOOLS ──────────────────────── -->
+    <div class="panel train-panel" id="tp2">
       <div class="p-bg"><div class="line-grid"></div></div>
       <div class="train-heading">
         <span class="th-num">02</span>
@@ -173,14 +194,9 @@
       </div>
     </div>
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 2 — SKILLS
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p2" style="left:200vw;top:200vh;width:100vw;height:100vh">
-      <div class="p-bg">
-        <div class="line-grid"></div>
-      </div>
-
+    <!-- ── PANEL 2 — SKILLS ──────────────────────────────────────── -->
+    <div class="panel" id="p2">
+      <div class="p-bg"><div class="line-grid"></div></div>
 
       <div class="life-title">SKILLS &amp;<br>TOOLS</div>
 
@@ -254,8 +270,8 @@
       </div>
     </div>
 
-    <!-- ── TRAIN PANEL: 03 PHILOSOPHY ────────────────────────── -->
-    <div class="panel" style="left:250vw;top:250vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 03 PHILOSOPHY ──────────────────────────── -->
+    <div class="panel train-panel" id="tp3">
       <div class="p-bg"><div class="line-grid"></div></div>
       <div class="train-heading">
         <span class="th-num">03</span>
@@ -263,26 +279,21 @@
       </div>
     </div>
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 3 — CINEMATIC QUOTE
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p3" style="left:300vw;top:300vh;width:100vw;height:100vh">
-      <div class="p-bg">
-        <div class="line-grid"></div>
-      </div>
+    <!-- ── PANEL 3 — CINEMATIC QUOTE ─────────────────────────────── -->
+    <div class="panel" id="p3">
+      <div class="p-bg"><div class="line-grid"></div></div>
       <div class="red-bars">
         <div class="rb rb1"></div>
         <div class="rb rb2"></div>
         <div class="rb rb3"></div>
       </div>
-
       <div class="red-corner-block"></div>
       <div class="cin-quote cin-quote-dark">CODE IS<br>CRAFT,<br>NOT JUST<br>FUNCTION.</div>
       <div class="cin-sub" style="color:rgba(0,0,0,.35)">CRAFTED WITH PRECISION · DELIVERED WITH PASSION</div>
     </div>
 
-    <!-- ── TRAIN PANEL: 04 SELECTED WORK ───────────────────── -->
-    <div class="panel" style="left:350vw;top:350vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 04 SELECTED WORK ───────────────────────── -->
+    <div class="panel train-panel" id="tp4">
       <div class="p-bg"><div class="line-grid"></div></div>
       <div class="train-heading">
         <span class="th-num">04</span>
@@ -290,18 +301,18 @@
       </div>
     </div>
 
-    <!-- ── PROJECT SLIDE 1: ShopFlow ─────────────────────────── -->
-    <div class="panel pss-panel" id="p4a" style="left:400vw;top:400vh;width:100vw;height:100vh">
+    <!-- ── PROJECT SLIDE 1 ───────────────────────────────────────── -->
+    <div class="panel pss-panel" id="p4a">
       <div class="pss-bg"><img src="img_proj1.png" alt="ShopFlow" /><div class="pss-overlay"></div></div>
       <div class="pss-top">
         <span class="pss-section">Selected Work</span>
         <span class="pss-counter">01 / 03</span>
       </div>
       <div class="pss-content">
-        <div class="pss-year">2023</div>
+        <div class="pss-year">2024</div>
         <div class="pss-title">ShopFlow</div>
         <div class="pss-tags">React · Node.js · Stripe · AWS</div>
-        <p class="pss-desc">E-commerce platform with real-time inventory and AI-powered recommendations. Serving 200k+ users.</p>
+        <p class="pss-desc">E-commerce platform with real-time inventory and AI-powered recommendations. Serving 200k+ users with sub-100ms response times.</p>
       </div>
       <div class="pss-bottom">
         <div class="pss-dots">
@@ -313,8 +324,8 @@
       </div>
     </div>
 
-    <!-- ── PROJECT SLIDE 2: PulseApp ─────────────────────────── -->
-    <div class="panel pss-panel" id="p4b" style="left:450vw;top:420vh;width:100vw;height:100vh">
+    <!-- ── PROJECT SLIDE 2 ───────────────────────────────────────── -->
+    <div class="panel pss-panel" id="p4b">
       <div class="pss-bg"><img src="img_proj2.png" alt="PulseApp" /><div class="pss-overlay"></div></div>
       <div class="pss-top">
         <span class="pss-section">Selected Work</span>
@@ -324,7 +335,7 @@
         <div class="pss-year">2023</div>
         <div class="pss-title">PulseApp</div>
         <div class="pss-tags">React Native · Firebase · Biometrics</div>
-        <p class="pss-desc">Cross-platform fintech app with biometric auth and live market data. 50k+ active users on iOS & Android.</p>
+        <p class="pss-desc">Cross-platform fintech app with biometric auth and live market data. 50k+ active users on iOS &amp; Android.</p>
       </div>
       <div class="pss-bottom">
         <div class="pss-dots">
@@ -336,8 +347,8 @@
       </div>
     </div>
 
-    <!-- ── PROJECT SLIDE 3: NovaDash ─────────────────────────── -->
-    <div class="panel pss-panel" id="p4c" style="left:500vw;top:440vh;width:100vw;height:100vh">
+    <!-- ── PROJECT SLIDE 3 ───────────────────────────────────────── -->
+    <div class="panel pss-panel" id="p4c">
       <div class="pss-bg"><img src="img_proj3.png" alt="NovaDash" /><div class="pss-overlay"></div></div>
       <div class="pss-top">
         <span class="pss-section">Selected Work</span>
@@ -347,7 +358,7 @@
         <div class="pss-year">2024</div>
         <div class="pss-title">NovaDash</div>
         <div class="pss-tags">Python · D3.js · AWS · PostgreSQL</div>
-        <p class="pss-desc">Real-time analytics dashboard processing 10M+ events per day with custom visualisation for enterprise.</p>
+        <p class="pss-desc">Real-time analytics dashboard processing 10M+ events per day with custom visualisation for enterprise clients.</p>
       </div>
       <div class="pss-bottom">
         <div class="pss-dots">
@@ -359,9 +370,8 @@
       </div>
     </div>
 
-
-    <!-- ── TRAIN PANEL: 05 EXPERIENCE ───────────────────────── -->
-    <div class="panel" style="left:450vw;top:450vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 05 EXPERIENCE ──────────────────────────── -->
+    <div class="panel train-panel" id="tp5">
       <div class="p-bg"><div class="line-grid"></div></div>
       <div class="train-heading">
         <span class="th-num">05</span>
@@ -369,13 +379,9 @@
       </div>
     </div>
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 5 — EXPERIENCE TIMELINE + QUOTE
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p5" style="left:500vw;top:500vh;width:100vw;height:100vh">
-      <div class="p-bg">
-        <div class="line-grid"></div>
-      </div>
+    <!-- ── PANEL 5 — EXPERIENCE + QUOTE ─────────────────────────── -->
+    <div class="panel" id="p5">
+      <div class="p-bg"><div class="line-grid"></div></div>
       <div class="red-bars">
         <div class="rb rb1"></div>
         <div class="rb rb2"></div>
@@ -383,35 +389,34 @@
       </div>
       <div class="red-corner-block"></div>
 
-
       <div class="exp-wrap">
         <div class="exp-col">
           <div class="exp-title">EXPERIENCE</div>
           <div class="timeline">
-            <div class="tl"><span class="ty">2023</span><span class="te">Senior Engineer · Stripe</span></div>
-            <div class="tl"><span class="ty">2021</span><span class="te">Lead Developer · Linear</span></div>
-            <div class="tl"><span class="ty">2019</span><span class="te">Frontend Engineer · Vercel</span></div>
-            <div class="tl"><span class="ty">2018</span><span class="te">UI Designer · Figma (Contract)</span></div>
-            <div class="tl"><span class="ty">2016</span><span class="te">CS &amp; Design · UC Berkeley</span></div>
+            <div class="tl"><span class="ty">2024</span><span class="te">Senior Full Stack Engineer · Freelance</span></div>
+            <div class="tl"><span class="ty">2023</span><span class="te">Lead Developer · TechStartup Inc.</span></div>
+            <div class="tl"><span class="ty">2022</span><span class="te">Frontend Engineer · Design Agency</span></div>
+            <div class="tl"><span class="ty">2021</span><span class="te">UI Developer · Product Studio</span></div>
+            <div class="tl"><span class="ty">2020</span><span class="te">CS &amp; Engineering · University</span></div>
           </div>
         </div>
         <div class="exp-col">
           <div class="exp-title">RECOGNITION</div>
           <div class="timeline">
-            <div class="tl"><span class="ty">2024</span><span class="te">Awwwards Site of the Day</span></div>
+            <div class="tl"><span class="ty">2024</span><span class="te">Awwwards Honorable Mention</span></div>
             <div class="tl"><span class="ty">2023</span><span class="te">CSS Design Awards · Special Kudos</span></div>
-            <div class="tl"><span class="ty">2022</span><span class="te">Product Hunt · #1 Product of Day</span></div>
-            <div class="tl"><span class="ty">2021</span><span class="te">Forbes 30 Under 30 · Technology</span></div>
+            <div class="tl"><span class="ty">2023</span><span class="te">Product Hunt · #2 Product of Day</span></div>
+            <div class="tl"><span class="ty">2022</span><span class="te">Dev.to Top Author · Web Dev</span></div>
           </div>
         </div>
       </div>
 
       <div class="cin-quote cin-quote-dark" style="font-size:clamp(3.5rem,7.5vw,9rem)">DESIGN IS<br>HOW IT<br>WORKS.</div>
-      <div class="cin-sub" style="color:rgba(0,0,0,.35)">SCUDERIA TECHNIQUE · SAN FRANCISCO</div>
+      <div class="cin-sub" style="color:rgba(0,0,0,.35)">PRECISION ENGINEERING · PASSION DELIVERED</div>
     </div>
 
-    <!-- ── TRAIN PANEL: 06 CONTACT (dark — leads into footer) ── -->
-    <div class="panel" style="left:550vw;top:550vh;width:100vw;height:100vh">
+    <!-- ── TRAIN PANEL — 06 CONTACT ─────────────────────────────── -->
+    <div class="panel train-panel" id="tp6">
       <div class="p-bg" style="background:var(--dark)"></div>
       <div class="train-heading">
         <span class="th-num">06</span>
@@ -419,12 +424,9 @@
       </div>
     </div>
 
-    <!-- ─────────────────────────────────────────────────────────
-         PANEL 6 — CONTACT / FOOTER
-         ───────────────────────────────────────────────────────── -->
-    <div class="panel" id="p6" style="left:600vw;top:600vh;width:100vw;height:100vh">
+    <!-- ── PANEL 6 — CONTACT / FOOTER ───────────────────────────── -->
+    <div class="panel" id="p6">
       <div class="p-bg" style="background:#070710"></div>
-      <!-- Subtle animated gradient -->
       <div class="contact-glow"></div>
 
       <div class="footer-wrap">
@@ -435,22 +437,29 @@
           <div class="contact-cta-label">Got a project in mind?</div>
           <a href="mailto:eeshsaxena@gmail.com" class="contact-cta-link">eeshsaxena@gmail.com</a>
           <div class="contact-cta-sub">I'll get back to you within 24 hours.</div>
+          <div class="contact-cta-actions">
+            <a href="mailto:eeshsaxena@gmail.com" class="contact-pill">
+              <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Send Email
+            </a>
+            <a href="#" class="contact-pill contact-pill-ghost">Download CV</a>
+          </div>
         </div>
 
         <div class="footer-links">
           <div class="fl-col">
             <h4>NAVIGATE</h4>
             <a href="#" data-jump="0">Home</a>
-            <a href="#" data-jump="1">About</a>
-            <a href="#" data-jump="2">Skills</a>
-            <a href="#" data-jump="3">Projects</a>
+            <a href="#" data-jump="2">About</a>
+            <a href="#" data-jump="4">Skills</a>
+            <a href="#" data-jump="8">Projects</a>
           </div>
           <div class="fl-col">
             <h4>CONNECT</h4>
-            <a href="#" target="_blank">GitHub</a>
-            <a href="#" target="_blank">LinkedIn</a>
-            <a href="#" target="_blank">Dribbble</a>
-            <a href="#" target="_blank">Twitter / X</a>
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">Twitter / X</a>
           </div>
           <div class="fl-col">
             <h4>SERVICES</h4>
@@ -463,16 +472,16 @@
 
         <div class="footer-social">
           <div class="fs-icons">
-            <a href="#" aria-label="GitHub">
+            <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
             </a>
-            <a href="#" aria-label="LinkedIn">
+            <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
-            <a href="#" aria-label="Dribbble">
+            <a href="https://dribbble.com" aria-label="Dribbble" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
             </a>
-            <a href="#" aria-label="Twitter">
+            <a href="https://twitter.com" aria-label="Twitter" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             </a>
           </div>
@@ -481,6 +490,7 @@
 
         <div class="footer-bottom">
           <span>© 2025 Eesh Saxena. Designed &amp; built with passion.</span>
+          <span class="footer-back" id="back-top">↑ BACK TO TOP</span>
         </div>
       </div>
     </div>
@@ -502,7 +512,7 @@
   <div id="cur" class="cur"></div>
   <div id="cur-f" class="cur-f"></div>
 
-  <!-- SECTION TRANSITION OVERLAY — CL16-style diagonal bar wipe -->
+  <!-- SECTION TRANSITION OVERLAY — CL16-style diagonal line wipe -->
   <div id="trans-overlay" class="trans-overlay">
     <div class="trans-bar tb1"></div>
     <div class="trans-bar tb2"></div>
